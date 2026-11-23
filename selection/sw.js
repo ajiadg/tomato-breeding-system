@@ -1,5 +1,5 @@
-/* 番茄田間選拔記錄器 v1.7 離線快取。必須與 index.html 一同部署。 */
-const CACHE='tomato-selection-v17';
+/* 番茄田間選拔記錄器 v1.8 離線快取。必須與 index.html 一同部署。 */
+const CACHE='tomato-selection-v18';
 const APP=['./','./index.html'];
 const QR='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';
 const NETWORK_TIMEOUT=3500; // 田間訊號差時，最多等待網路 3.5 秒就改用本機快取

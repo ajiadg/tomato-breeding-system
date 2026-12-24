@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#245e49"><title>番茄田間選拔記錄器 v2.0</title><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#245e49"><title>番茄田間選拔記錄器 v2.1</title><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;color:#20332b;background:#f2f5f2}*{box-sizing:border-box}body{margin:0}header{position:sticky;top:0;background:#245e49;color:#fff;padding:12px 16px;z-index:5}header strong{font-size:20px}header small{display:block;opacity:.88;margin-top:3px}main{max-width:800px;margin:auto;padding:12px 12px 90px}section,.panel{background:#fff;border:1px solid #d9e3db;border-radius:15px;padding:16px;margin-bottom:12px}h2{margin:0 0 12px;font-size:21px}h3{font-size:17px;margin:18px 0 9px}.muted{color:#617369;font-size:14px;line-height:1.6}.hide{display:none!important}button{font:inherit;border:1px solid #b9c9bf;background:white;color:#1e4937;border-radius:12px;padding:13px 15px;min-height:48px;font-weight:650;cursor:pointer}button.primary{background:#246b4d;border-color:#246b4d;color:#fff}button.big{min-height:66px;font-size:19px;width:100%;margin:6px 0}button.warn{color:#963e1c;border-color:#e5c9b9}button:disabled{opacity:.4}input,textarea{font:inherit;border:1px solid #bccbc1;border-radius:10px;padding:12px;width:100%;background:#fff;color:#20332b;min-height:48px}textarea{min-height:90px}label{display:block;font-weight:650;margin:12px 0 6px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.bar{display:flex;align-items:center;justify-content:space-between;gap:8px}.bar button{flex:0 0 auto}.tag{display:inline-block;background:#e7f0e8;border-radius:100px;padding:5px 10px;font-size:13px}.item{border:1px solid #e0e9e2;border-radius:12px;padding:12px;margin:9px 0}.item button{margin:4px}.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.choice button{min-height:55px;padding:8px}.choice button.active{background:#d5eadd;border:2px solid #23734e}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.three input{text-align:center}.sticky{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px #0002;gap:7px;z-index:5}.sticky button{flex:1;font-size:14px;padding:10px 5px}#camera{width:100%;max-height:50vh;background:#182820;border-radius:12px}#toast{position:fixed;bottom:86px;left:12px;right:12px;background:#183b2b;color:white;padding:12px;border-radius:10px;display:none;z-index:9;text-align:center}.note{background:#f1f6f2;padding:12px;border-radius:10px;margin:10px 0}.danger{color:#a53e26}.history{border-left:3px solid #d4e5d9;margin:10px 0;padding:8px 12px}.sub{font-size:13px;color:#607266}.section-title{font-weight:750;font-size:18px}a{color:#1b6547}@media print{header,.sticky,.bar button,#mapPrint,#mapExcel,#mapBack,main>section:not(#fieldmap),#fieldmap>p{display:none!important}main{max-width:none;padding:0}#fieldmap{display:block!important;border:0}#mapRows .panel{break-inside:avoid;page-break-inside:avoid}#mapRows .item{margin:3px 0;padding:5px;font-size:12px}}@media(max-width:420px){header strong{font-size:18px}main{padding:9px 9px 90px}.panel,section{padding:12px}}
 #unsavedDialog{border:1px solid #a5b9a9;border-radius:16px;max-width:min(92vw,440px);padding:22px;box-shadow:0 8px 40px #0005}#unsavedDialog::backdrop{background:#0007}#unsavedDialog .row{margin-top:16px}#unsavedDialog button{flex:1} .plant-preview{margin:8px 0 12px 12px;border-left:4px solid #b9d6c5;padding:10px;background:#f5f9f6;border-radius:8px}.plant-preview .item{background:white}
 
@@ -24,12 +24,31 @@
 .standard-map .plot-name,.standard-map .plot-ids{white-space:pre-wrap;overflow-wrap:anywhere}
 .standard-map .map-empty{background:transparent}
 @media print{@page{size:A3 landscape;margin:8mm}#mapExchange,#mapShareStatus{display:none!important}#mapRows{overflow:visible!important;max-width:none;padding:0}.standard-map{zoom:var(--print-scale,1);border-spacing:1px}.standard-map .plot-cell{min-height:36px;break-inside:avoid}}
-</style><script defer crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script></head><body><header><strong>🍅 番茄田間選拔記錄器 v2.0</strong><small>掃 QR → 查看／調查 → 選拔下一株｜本機儲存｜離線掃碼須先測試</small></header><main>
+
+/* 品系與選拔單株以同一色彩規則呈現；搜尋結果以來源品系分群。 */
+:root{--line-color:#245E49;--plant-color:#234F91}
+.plot-name{color:var(--line-color)}
+.plot-ids{color:var(--plant-color)}
+#findLegend{margin:12px 0 8px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:700}
+#findLegend .line{color:var(--line-color)}
+#findLegend .plant{color:var(--plant-color)}
+#findResults{display:grid;gap:13px;margin:14px 0}
+.find-group{border:1px solid #cddcd3;border-radius:12px;padding:8px;background:#fff;min-width:0}
+.find-card{width:100%;min-height:58px;text-align:left;padding:12px;margin:0;display:flex;flex-direction:column;gap:4px;line-height:1.4;overflow-wrap:anywhere}
+.find-card.find-line-card{border:1px solid #a8c3b1;border-left:5px solid var(--line-color);background:#edf5ef;color:var(--line-color)}
+.find-card.find-plant-card{border:1px solid #c2d1e8;border-left:4px solid var(--plant-color);background:#f4f8fd;color:var(--plant-color)}
+.find-card .find-title{font-size:18px;font-weight:750}
+.find-card .find-meta{color:#54645d;font-size:13px;font-weight:500}
+.find-children{margin:8px 0 2px 11px;padding:4px 0 0 11px;border-left:2px solid #b7cbd9;display:grid;gap:8px}
+.find-children .find-branch-label{color:var(--plant-color);font-size:13px;font-weight:700}
+.find-missing-parent{color:#53645b;padding:8px 5px;font-size:14px;overflow-wrap:anywhere}
+.find-group:has(.find-missing-parent){border-color:#c2d1e8}
+</style><script defer crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script></head><body><header><strong>🍅 番茄田間選拔記錄器 v2.1</strong><small>掃 QR → 查看／調查 → 選拔下一株｜本機儲存｜離線掃碼須先測試</small></header><main>
 <section id="home"><div class="bar"><h2>田間巡查</h2><span id="dbstate" class="tag">啟動中</span></div><button id="homeScan" class="primary big">▣ 掃描品系／單株 QR</button><p class="muted">掃描既有牌可直接查看歷史紀錄；掃到品系後，可不填調查直接選拔單株。</p><label>掃不到 QR？輸入識別碼</label><div class="row"><input id="homeCode" placeholder="QR 內容／單株編號"><button id="homeOpen">開啟</button></div><div class="note" id="homeStats"></div><div class="row"><button id="homeFind">搜尋紀錄</button><button id="homeData">資料管理</button></div></section>
 <section id="detail" class="hide"><div class="bar"><h2 id="detailTitle"></h2><button id="detailBack">掃下一個</button></div><div id="detailInfo" class="note"></div><div id="quickLine" class="hide"><label>品系觀察紀錄（可留空直接選拔）</label><textarea id="quickLineText" placeholder="直接輸入這個品系的觀察，例如：生長整齊、果實大小不一致…"></textarea><button class="primary big" id="quickLineSave">儲存品系觀察</button></div><div id="detailActions"></div><h3>匯入的單株／品系調查</h3><div id="externalDetail"></div><h3>田間調查紀錄</h3><div id="detailRecords"></div></section>
 <section id="editor" class="hide"><div class="bar"><h2 id="editorTitle">新增調查</h2><button id="editorBack">返回</button></div><div id="editorInfo" class="note"></div><p id="editNotice" class="muted"></p><label>調查日期</label><input type="date" id="surveyDate"><div id="traitFields"></div><label>整體整齊度（品系）</label><div id="uniformBlock" class="choice"></div><label>調查備註／選拔原因</label><textarea id="surveyNote" placeholder="自由記錄觀察內容"></textarea><button class="primary big" id="saveSurvey">儲存這筆調查</button><div id="saveFailure" class="note danger hide" role="alert"><b>尚未成功儲存，資料仍保留在畫面上。</b><p id="saveFailureText"></p><button id="retrySave" class="primary big">重新儲存</button><button id="copySurvey" class="big">複製本次調查資料</button><textarea id="copySurveyFallback" class="hide" readonly aria-label="可手動複製的調查資料" style="min-height:180px;white-space:pre-wrap"></textarea></div></section>
 <section id="scanner" class="hide"><div class="bar"><h2 id="scannerTitle">掃描 QR</h2><button id="stopScan">關閉</button></div><video id="camera" playsinline muted autoplay></video><button id="resumeScan" class="big hide">重新啟動相機</button><canvas id="scanCanvas" class="hide"></canvas><p id="scanStatus" class="muted">正在啟動相機…</p><label>手動輸入 QR 內容</label><input id="scanManual" placeholder="完整 QR 識別碼"><button class="primary big" id="scanManualOK">確認識別碼</button></section>
-<section id="find" class="hide"><div class="bar"><h2>搜尋品系／單株</h2><button id="findBack">返回</button></div><input id="findInput" placeholder="輸入品系名稱、QR、單株編號"><div id="findResults"></div><button id="findMore" class="big hide">載入更多結果</button></section>
+<section id="find" class="hide"><div class="bar"><h2>搜尋品系／單株</h2><button id="findBack">返回</button></div><input id="findInput" placeholder="輸入品系名稱、QR、單株編號"><div id="findLegend"><span class="line">■ 品系</span><span class="plant">■ 選拔單株</span></div><div id="findResults"></div><button id="findMore" class="big hide">載入更多結果</button></section>
 <section id="data" class="hide"><div class="bar"><h2>資料管理</h2><button id="dataBack">返回</button></div><p class="note">離線使用：請先在有網路時開啟本頁、確認離線快取已安裝，再於 Safari「分享 → 加入主畫面」。離線前務必實際測試掃碼。</p><p id="offlineStatus" class="muted">正在確認離線快取…</p><h3>匯入 JSON 資料</h3><p class="muted">一個入口，可同時選擇多份田區圖、完整備份或其他調查工具 JSON。系統依內容辨識，保留原始田區圖資料。</p><input id="unifiedJSON" type="file" accept=".json,application/json" multiple><p id="unifiedStatus" class="muted"></p><input id="fieldmapFile" class="hide" type="file" accept=".json"><p id="fieldmapStatus" class="muted"></p><input id="externalFile" class="hide" type="file" accept=".json"><p id="externalStatus" class="muted"></p><input id="jsonFile" class="hide" type="file" accept=".json"><h3>選拔結果田區圖</h3><label>選擇田區</label><select id="mapSelect"></select><button id="viewFieldmap" class="primary big">查看選拔結果田區圖</button><button id="mapExcelAll" class="big">分享全部田區 Excel 田區圖</button><p id="excelShareStatus" class="muted"></p><button id="externalView" class="big">查看匯入調查及未配對資料</button><h3>備份與還原</h3><button id="exportJSON" class="primary big">匯出完整 JSON 備份</button><p class="muted">包含完整田區圖原始 JSON、品系、選拔單株、調查及外部資料。建議每次調查後備份。</p><h3>資料狀態</h3><div id="dataStats" class="note"></div><p id="backupStatus" class="muted">尚未在此裝置確認備份</p><h3>新期作：總清除</h3><p class="muted">永久清除本裝置的所有品系、單株、調查、田區圖及外部調查資料。請先匯出完整 JSON 備份，確認已保存成功。</p><button id="resetAll" class="big warn">清除全部資料，開始新期作</button></section>
 <section id="externalPage" class="hide"><div class="bar"><h2>匯入調查總覽</h2><button id="externalBack">返回</button></div><div id="externalSummary" class="note"></div><div id="externalList"></div></section>
 <section id="fieldmap" class="hide"><div class="bar"><h2>選拔結果田區圖</h2><button id="mapBack">返回</button></div><div id="mapSummary" class="note"></div><div class="row"><button id="mapPrint" class="primary">列印／存成 PDF</button><button id="mapExcel">匯出此田區 Excel</button></div><p class="muted">依田區圖標準座標排列：後區在上、前區在下，畦由左到右。左右滑動查看全部畦；綠色為已選拔品系。空格僅是版面對齊，不代表田間空株。</p><button id="mapExchange" class="big">匯出此田區完整 JSON（含選拔）</button><p class="muted" id="mapShareStatus"></p><div id="mapRows" tabindex="0" aria-label="完整田區圖，可左右滑動"></div></section>
@@ -153,7 +172,7 @@ for(let r of records){let item=document.createElement('div');item.className='ite
 for(let r of external)container.append(externalCard(r));
 if(!records.length&&!external.length){let empty=document.createElement('p');empty.className='muted';empty.textContent='這株尚無調查紀錄';container.append(empty)}
 let btn=document.createElement('button');btn.textContent='進入 '+p.id+' 詳細頁（可新增／編輯）';btn.onclick=()=>openSubject('plant',p.id);container.append(btn)}
-// 調查版面 v2.0：緊湊格狀按鈕，保留舊資料欄位與既有代碼。
+// 調查版面 v2.1：緊湊格狀按鈕，保留舊資料欄位與既有代碼。
 function renderTraits(){
   const area=$('traitFields');area.innerHTML='';
   const section=(title)=>{let h=document.createElement('h3');h.className='trait-heading';h.textContent=title;area.append(h)};
@@ -341,22 +360,70 @@ async function startScan(mode){
 }
 function stopCamera(){scanning=false;scanSession++;if(scanTimer)clearTimeout(scanTimer);scanTimer=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('camera').srcObject=null}
 let findLimit=100;
+function findGroups(query){
+ const q=query.trim().toLowerCase(),live=Object.values(subjects).filter(s=>!s.deleted),groups=new Map();
+ const matches=s=>[s.id,s.name,s.pedigree,s.kind==='line'?lineTitle(s):''].filter(Boolean).join(' ').toLowerCase().includes(q);
+ // 先建立品系群組，再依 sourceKey 歸入選拔單株；不以名稱前綴猜測親子關係。
+ for(const s of live)if(s.kind==='line'){
+  const key=subjectKey('line',s.id);
+  groups.set(key,{key,line:s,label:lineTitle(s),plants:[]});
+ }
+ for(const p of live)if(p.kind==='plant'){
+  const key=p.sourceKey||'unassigned:plants';
+  if(!groups.has(key)){
+   const old=subjects[key],qr=key.startsWith('line:')?key.slice(5):'';
+   const label=qr?(old?lineTitle(old):lines[qr]?.name||qr):'未指定來源品系';
+   groups.set(key,{key,line:null,label,plants:[]});
+  }
+  groups.get(key).plants.push(p);
+ }
+ return [...groups.values()].map(g=>{
+  const lineMatches=g.line?matches(g.line):[g.key,g.label].join(' ').toLowerCase().includes(q);
+  return {...g,totalPlants:g.plants.length,lineMatches,plants:lineMatches?g.plants:g.plants.filter(matches)};
+ }).filter(g=>(g.line&&g.lineMatches)||g.plants.length);
+}
 function renderFind(){
- let q=$('findInput').value.trim().toLowerCase(),matches=Object.values(subjects).filter(s=>!s.deleted&&(s.id+' '+(s.name||'')+' '+(s.pedigree||'')).toLowerCase().includes(q));
- let results=matches.slice(0,findLimit),area=$('findResults');area.innerHTML='';
- for(let s of results){let b=document.createElement('button');b.className='big';b.textContent=(s.kind==='line'?'品系｜'+lineTitle(s):'單株｜'+s.id)+'（'+surveyFor(subjectKey(s.kind,s.id)).filter(r=>!r.voided).length+' 筆有效調查）';b.onclick=()=>openSubject(s.kind,s.id);area.append(b)}
+ const groups=findGroups($('findInput').value),results=groups.slice(0,findLimit),area=$('findResults');
+ area.innerHTML='';
+ const counts=new Map();
+ for(const r of Object.values(surveys))if(!r.voided)counts.set(r.subjectKey,(counts.get(r.subjectKey)||0)+1);
+ function card(s,extra=''){
+  const isLine=s.kind==='line',b=document.createElement('button');
+  b.type='button';b.className='find-card '+(isLine?'find-line-card':'find-plant-card');
+  const title=document.createElement('span');title.className='find-title';title.textContent=(isLine?'品系｜'+lineTitle(s):'單株｜'+s.id);
+  const meta=document.createElement('span');meta.className='find-meta';meta.textContent=(counts.get(subjectKey(s.kind,s.id))||0)+' 筆有效調查'+(extra?'｜'+extra:'');
+  b.append(title,meta);b.onclick=()=>openSubject(s.kind,s.id);return b;
+ }
+ for(const g of results){
+  const group=document.createElement('div');group.className='find-group';
+  if(g.line)group.append(card(g.line,'已選拔 '+g.totalPlants+' 株'));
+  else{
+   const parent=document.createElement('div');parent.className='find-missing-parent';
+   parent.textContent=g.key==='unassigned:plants'?g.label:'來源品系：'+g.label+'（未建立或已移除）';
+   group.append(parent);
+  }
+  if(g.plants.length){
+   const branch=document.createElement('div');branch.className='find-children';
+   const label=document.createElement('div');label.className='find-branch-label';
+   label.textContent='選拔單株'+(g.plants.length<g.totalPlants?'（顯示 '+g.plants.length+'／'+g.totalPlants+' 株）':'');
+   branch.append(label);
+   for(const p of g.plants)branch.append(card(p));
+   group.append(branch);
+  }
+  area.append(group);
+ }
  if(!results.length)area.textContent='沒有符合的紀錄';
- $('findMore').classList.toggle('hide',matches.length<=findLimit);
- $('findMore').textContent='顯示更多（目前 '+results.length+'／'+matches.length+' 筆）';
+ $('findMore').classList.toggle('hide',groups.length<=findLimit);
+ $('findMore').textContent='顯示更多（目前 '+results.length+'／'+groups.length+' 組）';
 }
 $('findMore').onclick=()=>{findLimit+=100;renderFind()};
 
 function saveFile(name,blob){let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
 $('exportJSON').onclick=async()=>{
- let data={format:'tomato-selection-v3',schemaVersion:'2.0',exportedAt:now(),lines,subjects,surveys,fieldmaps,externalRecords};
+ let data={format:'tomato-selection-v3',schemaVersion:'2.1',exportedAt:now(),lines,subjects,surveys,fieldmaps,externalRecords};
  let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),file=new File([blob],`番茄選拔備份_${today()}.json`,{type:'application/json'});
  safeStorageSet('tomatoLastBackupAttempt',now());refreshBackupStatus();
- if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'番茄選拔 JSON 備份'});toast('已交由分享介面，請確認實際儲存成功');return}catch(e){if(e.name==='AbortError')return}}
+ if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});toast('已交由分享介面，請確認實際儲存成功');return}catch(e){if(e.name==='AbortError')return}}
  saveFile(file.name,blob);toast('已要求下載備份，請確認檔案實際儲存成功');
 };
 
@@ -659,9 +726,9 @@ function excelEscape(s){return escapeHTML(s)}
 function xesc(v){return String(v??'').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}
 function colName(n){let s='';for(n++;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s}
 function sheetXML(sh){
- const {layout,rows}=sh,d=layout.dimensions,laneWidth=Number(layout.columnWidths?.lane)||19,gapWidth=Number(layout.columnWidths?.bedGap)||2;
+ const {layout,rows,richCells={}}=sh,d=layout.dimensions,laneWidth=Number(layout.columnWidths?.lane)||19,gapWidth=Number(layout.columnWidths?.bedGap)||2;
  const baseHeight=Number(layout.rowHeights?.defaultPoints)||23,minHeight=Number(layout.rowHeights?.occupiedMinPoints)||36;
- let xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:'+colName(d.totalColumns-1)+d.totalRows+'"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="'+baseHeight+'"/><cols>';
+ let xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:'+colName(d.totalColumns-1)+d.totalRows+'"/><sheetViews><sheetView workbookViewId="0" showGridLines="1"/></sheetViews><sheetFormatPr defaultRowHeight="'+baseHeight+'"/><cols>';
  for(let c=1;c<=d.totalColumns;c++)xml+='<col min="'+c+'" max="'+c+'" width="'+(c%3===0?gapWidth:laneWidth)+'" customWidth="1"/>';
  xml+='</cols><sheetData>';
  for(let r=1;r<=d.totalRows;r++){
@@ -676,7 +743,9 @@ function sheetXML(sh){
   for(let c=0;c<row.length;c++){
    const v=row[c];if(v===null||v===undefined||v==='')continue;
    const style=r===d.titleRow?2:r===d.bedLabelRow?3:1;
-   xml+='<c r="'+colName(c)+r+'" t="inlineStr" s="'+style+'"><is><t xml:space="preserve">'+xesc(v)+'</t></is></c>';
+   const rich=richCells[r+':'+(c+1)];
+   const inline=rich?rich.map(run=>'<r><rPr><rFont val="Arial"/><color rgb="'+run.color+'"/><sz val="12"/></rPr><t xml:space="preserve">'+xesc(run.text)+'</t></r>').join(''):'<t xml:space="preserve">'+xesc(v)+'</t>';
+   xml+='<c r="'+colName(c)+r+'" t="inlineStr" s="'+style+'"><is>'+inline+'</is></c>';
   }
   xml+='</row>';
  }
@@ -684,14 +753,17 @@ function sheetXML(sh){
 }
 function workbookSheets(maps=Object.values(fieldmaps)){
  return maps.map(map=>{
-  const {layout,d,cells}=mapGrid(map),rows=Array.from({length:d.totalRows},()=>Array(d.totalColumns).fill(null));
+  const {layout,d,cells}=mapGrid(map),rows=Array.from({length:d.totalRows},()=>Array(d.totalColumns).fill(null)),richCells={};
   rows[d.titleRow-1][0]=map.field;
   for(let bed=1;bed<=layout.bedCount;bed++)rows[d.bedLabelRow-1][(bed-1)*3]='第 '+bed+' 畦';
   for(const c of layout.cells)if(c.qr!==null){
    const x=cells.get(c.row+':'+c.column);
-   rows[c.row-1][c.column-1]=x.name+(x.ids.length?'\n選拔：'+x.ids.join('、'):'');
+   const runs=[{text:x.name,color:'FF245E49'}];
+   if(x.ids.length)runs.push({text:'\n'+x.ids.join('、'),color:'FF234F91'});
+   richCells[c.row+':'+c.column]=runs;
+   rows[c.row-1][c.column-1]=runs.map(run=>run.text).join('');
   }
-  return {name:maps.length===1?'田區圖':map.field,layout,rows};
+  return {name:maps.length===1?'田區圖':map.field,layout,rows,richCells};
  });
 }
 function crc32(bytes){let c=-1;for(let i=0;i<bytes.length;i++){c^=bytes[i];for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xEDB88320:0)}return(c^-1)>>>0}
@@ -720,7 +792,7 @@ function makeXlsx(sheets){
  entries.push(['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+valid.map((sh,i)=>'<sheet name="'+xesc(sh.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>']);
  entries.push(['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+valid.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId'+(valid.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>']);
  // style 0: no fill (fillId=0), wrap text, top align.
- entries.push(['xl/styles.xml','<?xml version="1.0" encoding="UTF-8"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="12"/><name val="Arial"/></font><font><b/><sz val="12"/><name val="Arial"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>']);
+ entries.push(['xl/styles.xml','<?xml version="1.0" encoding="UTF-8"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="12"/><name val="Arial"/></font><font><b/><sz val="12"/><name val="Arial"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>']);
  valid.forEach((sh,i)=>entries.push(['xl/worksheets/sheet'+(i+1)+'.xml',sheetXML(sh)]));
  return zipStore(entries);
 }
@@ -729,7 +801,7 @@ async function shareXlsx(name,blob,status=$('excelShareStatus')){
  if(!navigator.share||navigator.canShare&&!navigator.canShare({files:[file]})){
   status.textContent='目前瀏覽器不支援直接分享 XLSX；沒有自動下載。請改用 Safari 開啟。';return;
  }
- try{await navigator.share({files:[file],title:'番茄選拔結果田區圖'});status.textContent='已開啟系統分享功能。'}
+ try{await navigator.share({files:[file]});status.textContent='已開啟系統分享功能。'}
  catch(e){status.textContent=e.name==='AbortError'?'已取消分享，未下載檔案。':'分享失敗：'+e.message}
 }
 $('mapExcelAll').onclick=async()=>{
@@ -767,14 +839,14 @@ function fieldExchange(map){
  const selectedExternal=Object.fromEntries(Object.entries(externalRecords).filter(([,r])=>qrs.has(r.lineQr)||Object.hasOwn(selectedSubjects,'plant:'+r.plantId)));
  const prior=isObject(data.selectionRecorder)?data.selectionRecorder:{};
  const legacyLookupIncomplete=!isObject((wrapped?map.rawOriginal?.data:map.rawOriginal)?.lookup);
- data.selectionRecorder={...prior,...(legacyLookupIncomplete?{legacyLookupCompleteness:'未知：舊版未附完整 QR 製牌資料，僅保留現有對照與已掃描資料'}:{}),format:'tomato-selection-v3',schemaVersion:'2.0',exportedAt:now(),lines:Object.fromEntries([...qrs].filter(q=>lines[q]).map(q=>[q,clone(lines[q])])),subjects:selectedSubjects,surveys:selectedSurveys,externalRecords:selectedExternal,selectedPlantsByLineQr:Object.fromEntries([...index].map(([qr,x])=>[qr,x.ids]))};
+ data.selectionRecorder={...prior,...(legacyLookupIncomplete?{legacyLookupCompleteness:'未知：舊版未附完整 QR 製牌資料，僅保留現有對照與已掃描資料'}:{}),format:'tomato-selection-v3',schemaVersion:'2.1',exportedAt:now(),lines:Object.fromEntries([...qrs].filter(q=>lines[q]).map(q=>[q,clone(lines[q])])),subjects:selectedSubjects,surveys:selectedSurveys,externalRecords:selectedExternal,selectedPlantsByLineQr:Object.fromEntries([...index].map(([qr,x])=>[qr,x.ids]))};
  return result;
 }
 $('mapExchange').onclick=async()=>{
  const map=selectedMap();if(!map)return toast('請先匯入田區圖');
  try{
   const blob=new Blob([JSON.stringify(fieldExchange(map),null,2)],{type:'application/json'}),file=new File([blob],'田區圖含選拔_'+map.field+'_'+today()+'.json',{type:'application/json'});
-  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'田區圖與選拔資料'});$('mapShareStatus').textContent='已開啟分享，請確認保存成功。';return}catch(err){if(err.name==='AbortError')return}}
+  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});$('mapShareStatus').textContent='已開啟分享，請確認保存成功。';return}catch(err){if(err.name==='AbortError')return}}
   saveFile(file.name,blob);$('mapShareStatus').textContent='已要求下載，請確認檔案已保存。';
  }catch(err){alert('JSON 匯出失敗：'+err.message)}
 };

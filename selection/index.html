@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#245e49"><title>番茄田間選拔記錄器 v2.1</title><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#245e49"><title>番茄田間選拔記錄器 v2.2</title><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;color:#20332b;background:#f2f5f2}*{box-sizing:border-box}body{margin:0}header{position:sticky;top:0;background:#245e49;color:#fff;padding:12px 16px;z-index:5}header strong{font-size:20px}header small{display:block;opacity:.88;margin-top:3px}main{max-width:800px;margin:auto;padding:12px 12px 90px}section,.panel{background:#fff;border:1px solid #d9e3db;border-radius:15px;padding:16px;margin-bottom:12px}h2{margin:0 0 12px;font-size:21px}h3{font-size:17px;margin:18px 0 9px}.muted{color:#617369;font-size:14px;line-height:1.6}.hide{display:none!important}button{font:inherit;border:1px solid #b9c9bf;background:white;color:#1e4937;border-radius:12px;padding:13px 15px;min-height:48px;font-weight:650;cursor:pointer}button.primary{background:#246b4d;border-color:#246b4d;color:#fff}button.big{min-height:66px;font-size:19px;width:100%;margin:6px 0}button.warn{color:#963e1c;border-color:#e5c9b9}button:disabled{opacity:.4}input,textarea{font:inherit;border:1px solid #bccbc1;border-radius:10px;padding:12px;width:100%;background:#fff;color:#20332b;min-height:48px}textarea{min-height:90px}label{display:block;font-weight:650;margin:12px 0 6px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.bar{display:flex;align-items:center;justify-content:space-between;gap:8px}.bar button{flex:0 0 auto}.tag{display:inline-block;background:#e7f0e8;border-radius:100px;padding:5px 10px;font-size:13px}.item{border:1px solid #e0e9e2;border-radius:12px;padding:12px;margin:9px 0}.item button{margin:4px}.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.choice button{min-height:55px;padding:8px}.choice button.active{background:#d5eadd;border:2px solid #23734e}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.three input{text-align:center}.sticky{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px #0002;gap:7px;z-index:5}.sticky button{flex:1;font-size:14px;padding:10px 5px}#camera{width:100%;max-height:50vh;background:#182820;border-radius:12px}#toast{position:fixed;bottom:86px;left:12px;right:12px;background:#183b2b;color:white;padding:12px;border-radius:10px;display:none;z-index:9;text-align:center}.note{background:#f1f6f2;padding:12px;border-radius:10px;margin:10px 0}.danger{color:#a53e26}.history{border-left:3px solid #d4e5d9;margin:10px 0;padding:8px 12px}.sub{font-size:13px;color:#607266}.section-title{font-weight:750;font-size:18px}a{color:#1b6547}@media print{header,.sticky,.bar button,#mapPrint,#mapExcel,#mapBack,main>section:not(#fieldmap),#fieldmap>p{display:none!important}main{max-width:none;padding:0}#fieldmap{display:block!important;border:0}#mapRows .panel{break-inside:avoid;page-break-inside:avoid}#mapRows .item{margin:3px 0;padding:5px;font-size:12px}}@media(max-width:420px){header strong{font-size:18px}main{padding:9px 9px 90px}.panel,section{padding:12px}}
 #unsavedDialog{border:1px solid #a5b9a9;border-radius:16px;max-width:min(92vw,440px);padding:22px;box-shadow:0 8px 40px #0005}#unsavedDialog::backdrop{background:#0007}#unsavedDialog .row{margin-top:16px}#unsavedDialog button{flex:1} .plant-preview{margin:8px 0 12px 12px;border-left:4px solid #b9d6c5;padding:10px;background:#f5f9f6;border-radius:8px}.plant-preview .item{background:white}
 
@@ -43,20 +43,70 @@
 .find-children .find-branch-label{color:var(--plant-color);font-size:13px;font-weight:700}
 .find-missing-parent{color:#53645b;padding:8px 5px;font-size:14px;overflow-wrap:anywhere}
 .find-group:has(.find-missing-parent){border-color:#c2d1e8}
-</style><script defer crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script></head><body><header><strong>🍅 番茄田間選拔記錄器 v2.1</strong><small>掃 QR → 查看／調查 → 選拔下一株｜本機儲存｜離線掃碼須先測試</small></header><main>
-<section id="home"><div class="bar"><h2>田間巡查</h2><span id="dbstate" class="tag">啟動中</span></div><button id="homeScan" class="primary big">▣ 掃描品系／單株 QR</button><p class="muted">掃描既有牌可直接查看歷史紀錄；掃到品系後，可不填調查直接選拔單株。</p><label>掃不到 QR？輸入識別碼</label><div class="row"><input id="homeCode" placeholder="QR 內容／單株編號"><button id="homeOpen">開啟</button></div><div class="note" id="homeStats"></div><div class="row"><button id="homeFind">搜尋紀錄</button><button id="homeData">資料管理</button></div></section>
+
+.standard-map .plot-name{color:#111}
+.standard-map .plot-ids{color:#b91c1c}
+.sticky button{min-width:0;white-space:nowrap}.target-entry{border:2px solid #246b4d;background:#edf5ef;color:#245e49}
+.target-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.target-grid button{font-size:17px;min-height:60px;padding:9px}
+.target-grid button.active{background:#d5eadd;border:2px solid #23734e;color:#164e39}
+.target-config{font-size:17px;font-weight:750;margin-top:2px}
+.target-feedback{padding:12px;border:1px solid #c9d8ce;border-radius:10px;background:#f5f8f6;font-size:16px;font-weight:700;overflow-wrap:anywhere;line-height:1.45;margin:8px 0}
+.target-feedback.success{color:#135b34;background:#e4f4e9;border-color:#8bc19b}
+.target-feedback.warn{color:#8a4e0a;background:#fff3d8;border-color:#e4c384}
+.target-feedback.error{color:#9c2525;background:#fff0ef;border-color:#e1a3a3}
+.target-count{font-weight:750;color:#245e49;font-size:16px}
+#targetUndo{flex:0 0 auto;min-height:44px;font-size:14px}
+#targetRecentBox{margin:10px 0;padding:8px 10px;border:1px solid #dce6df;border-radius:9px}
+#targetRecentBox summary{font-size:14px;font-weight:650;cursor:pointer;padding:4px}
+#targetRecent{font-size:14px;max-height:180px;overflow:auto;line-height:1.5;overflow-wrap:anywhere}
+#targetRecent>div{border-top:1px solid #e4ebe6;padding:5px 0}
+#targetRecent .voided{text-decoration:line-through;color:#9c5549}
+#targetScanPanel+video{margin-top:3px}
+.phenology-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.phenology-inputs label{font-size:14px;margin:3px 0 4px}
+.phenology-inputs input{min-width:0;padding:8px;font-size:14px}
+@media print{.standard-map .plot-cell{border:1px solid #000}}
+</style><script defer crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script></head><body><header><strong>🍅 番茄田間選拔記錄器 v2.2</strong><small>掃 QR → 查看／調查 → 選拔下一株｜本機儲存｜離線掃碼須先測試</small></header><main>
+<section id="home"><div class="bar"><h2>田間巡查</h2><span id="dbstate" class="tag">啟動中</span></div><button id="homeScan" class="primary big">▣ 掃描品系／單株 QR</button><button id="homeTarget" class="big target-entry">單一目標掃描</button><p class="muted">掃描既有牌可直接查看歷史紀錄；掃到品系後，可不填調查直接選拔單株。</p><label>掃不到 QR？輸入識別碼</label><div class="row"><input id="homeCode" placeholder="QR 內容／單株編號"><button id="homeOpen">開啟</button></div><div class="note" id="homeStats"></div><div class="row"><button id="homeFind">搜尋紀錄</button><button id="homeData">資料管理</button></div></section>
 <section id="detail" class="hide"><div class="bar"><h2 id="detailTitle"></h2><button id="detailBack">掃下一個</button></div><div id="detailInfo" class="note"></div><div id="quickLine" class="hide"><label>品系觀察紀錄（可留空直接選拔）</label><textarea id="quickLineText" placeholder="直接輸入這個品系的觀察，例如：生長整齊、果實大小不一致…"></textarea><button class="primary big" id="quickLineSave">儲存品系觀察</button></div><div id="detailActions"></div><h3>匯入的單株／品系調查</h3><div id="externalDetail"></div><h3>田間調查紀錄</h3><div id="detailRecords"></div></section>
 <section id="editor" class="hide"><div class="bar"><h2 id="editorTitle">新增調查</h2><button id="editorBack">返回</button></div><div id="editorInfo" class="note"></div><p id="editNotice" class="muted"></p><label>調查日期</label><input type="date" id="surveyDate"><div id="traitFields"></div><label>整體整齊度（品系）</label><div id="uniformBlock" class="choice"></div><label>調查備註／選拔原因</label><textarea id="surveyNote" placeholder="自由記錄觀察內容"></textarea><button class="primary big" id="saveSurvey">儲存這筆調查</button><div id="saveFailure" class="note danger hide" role="alert"><b>尚未成功儲存，資料仍保留在畫面上。</b><p id="saveFailureText"></p><button id="retrySave" class="primary big">重新儲存</button><button id="copySurvey" class="big">複製本次調查資料</button><textarea id="copySurveyFallback" class="hide" readonly aria-label="可手動複製的調查資料" style="min-height:180px;white-space:pre-wrap"></textarea></div></section>
-<section id="scanner" class="hide"><div class="bar"><h2 id="scannerTitle">掃描 QR</h2><button id="stopScan">關閉</button></div><video id="camera" playsinline muted autoplay></video><button id="resumeScan" class="big hide">重新啟動相機</button><canvas id="scanCanvas" class="hide"></canvas><p id="scanStatus" class="muted">正在啟動相機…</p><label>手動輸入 QR 內容</label><input id="scanManual" placeholder="完整 QR 識別碼"><button class="primary big" id="scanManualOK">確認識別碼</button></section>
+<section id="target" class="hide">
+<div class="bar"><h2>單一目標掃描</h2><button id="targetBack">返回</button></div>
+<p class="muted">先選定單一項目與日期。掃到已知品系或單株 QR 後即儲存一筆，不必開啟個別編輯頁。</p>
+<label for="targetDate">調查／事件日期</label><input type="date" id="targetDate">
+<h3>生育進程</h3><div id="targetStages" class="target-grid"></div>
+<h3>病徵</h3><div id="targetDiseases" class="target-grid"></div>
+<div id="targetDiseaseValue" class="hide"><label>病徵記錄結果</label><div class="choice"><button id="targetDiseaseYes" type="button">有</button><button id="targetDiseaseNo" type="button">無</button></div><p class="muted">只記錄掃到的對象；未掃描者不會被標示為無病徵。</p></div>
+<div class="note" id="targetConfigSummary">請選擇調查項目</div>
+<button id="targetStart" class="primary big" disabled>開始連續掃描</button>
+<div id="targetSessionSummary" class="muted"></div>
+</section>
+<section id="scanner" class="hide"><div class="bar"><h2 id="scannerTitle">掃描 QR</h2><button id="stopScan">關閉</button></div><div id="targetScanPanel" class="hide"><div id="targetScanConfig" class="note target-config"></div><div id="targetScanFeedback" class="target-feedback" role="status" aria-live="polite">等待掃描</div><div class="row"><div id="targetScanCount" class="target-count">本次已儲存 0 筆</div><button id="targetUndo" class="warn" disabled>撤銷上一筆</button></div><details id="targetRecentBox"><summary>本次已儲存紀錄</summary><div id="targetRecent"></div></details></div><video id="camera" playsinline muted autoplay></video><button id="resumeScan" class="big hide">重新啟動相機</button><canvas id="scanCanvas" class="hide"></canvas><p id="scanStatus" class="muted">正在啟動相機…</p><label>手動輸入 QR 內容</label><input id="scanManual" placeholder="完整 QR 識別碼"><button class="primary big" id="scanManualOK">確認識別碼</button></section>
 <section id="find" class="hide"><div class="bar"><h2>搜尋品系／單株</h2><button id="findBack">返回</button></div><input id="findInput" placeholder="輸入品系名稱、QR、單株編號"><div id="findLegend"><span class="line">■ 品系</span><span class="plant">■ 選拔單株</span></div><div id="findResults"></div><button id="findMore" class="big hide">載入更多結果</button></section>
 <section id="data" class="hide"><div class="bar"><h2>資料管理</h2><button id="dataBack">返回</button></div><p class="note">離線使用：請先在有網路時開啟本頁、確認離線快取已安裝，再於 Safari「分享 → 加入主畫面」。離線前務必實際測試掃碼。</p><p id="offlineStatus" class="muted">正在確認離線快取…</p><h3>匯入 JSON 資料</h3><p class="muted">一個入口，可同時選擇多份田區圖、完整備份或其他調查工具 JSON。系統依內容辨識，保留原始田區圖資料。</p><input id="unifiedJSON" type="file" accept=".json,application/json" multiple><p id="unifiedStatus" class="muted"></p><input id="fieldmapFile" class="hide" type="file" accept=".json"><p id="fieldmapStatus" class="muted"></p><input id="externalFile" class="hide" type="file" accept=".json"><p id="externalStatus" class="muted"></p><input id="jsonFile" class="hide" type="file" accept=".json"><h3>選拔結果田區圖</h3><label>選擇田區</label><select id="mapSelect"></select><button id="viewFieldmap" class="primary big">查看選拔結果田區圖</button><button id="mapExcelAll" class="big">分享全部田區 Excel 田區圖</button><p id="excelShareStatus" class="muted"></p><button id="externalView" class="big">查看匯入調查及未配對資料</button><h3>備份與還原</h3><button id="exportJSON" class="primary big">匯出完整 JSON 備份</button><p class="muted">包含完整田區圖原始 JSON、品系、選拔單株、調查及外部資料。建議每次調查後備份。</p><h3>資料狀態</h3><div id="dataStats" class="note"></div><p id="backupStatus" class="muted">尚未在此裝置確認備份</p><h3>新期作：總清除</h3><p class="muted">永久清除本裝置的所有品系、單株、調查、田區圖及外部調查資料。請先匯出完整 JSON 備份，確認已保存成功。</p><button id="resetAll" class="big warn">清除全部資料，開始新期作</button></section>
 <section id="externalPage" class="hide"><div class="bar"><h2>匯入調查總覽</h2><button id="externalBack">返回</button></div><div id="externalSummary" class="note"></div><div id="externalList"></div></section>
 <section id="fieldmap" class="hide"><div class="bar"><h2>選拔結果田區圖</h2><button id="mapBack">返回</button></div><div id="mapSummary" class="note"></div><div class="row"><button id="mapPrint" class="primary">列印／存成 PDF</button><button id="mapExcel">匯出此田區 Excel</button></div><p class="muted">依田區圖標準座標排列：後區在上、前區在下，畦由左到右。左右滑動查看全部畦；綠色為已選拔品系。空格僅是版面對齊，不代表田間空株。</p><button id="mapExchange" class="big">匯出此田區完整 JSON（含選拔）</button><p class="muted" id="mapShareStatus"></p><div id="mapRows" tabindex="0" aria-label="完整田區圖，可左右滑動"></div></section>
-</main><nav id="nav" class="sticky"><button id="navScan" class="primary">▣ 掃碼</button><button id="navFind">搜尋</button><button id="navData">資料管理</button></nav><div id="toast" role="status"></div><dialog id="unsavedDialog"><h2>有尚未儲存的調查</h2><p>離開這個畫面前，要儲存剛剛的變動嗎？</p><div class="row"><button id="dirtyCancel">繼續編輯</button><button id="dirtyDiscard" class="warn">不儲存</button></div><button id="dirtySave" class="primary big">儲存並離開</button></dialog><script>
+</main><nav id="nav" class="sticky"><button id="navScan" class="primary">▣ 掃碼</button><button id="navTarget">單項掃描</button><button id="navFind">搜尋</button><button id="navData">資料管理</button></nav><div id="toast" role="status"></div><dialog id="unsavedDialog"><h2>有尚未儲存的調查</h2><p>離開這個畫面前，要儲存剛剛的變動嗎？</p><div class="row"><button id="dirtyCancel">繼續編輯</button><button id="dirtyDiscard" class="warn">不儲存</button></div><button id="dirtySave" class="primary big">儲存並離開</button></dialog><script>
 'use strict';
 const DB='tomato-selection-v1',STORE='kv';const $=id=>document.getElementById(id),now=()=>new Date().toISOString(),today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')},uuid=()=>globalThis.crypto?.randomUUID?.()||'id-'+Date.now()+'-'+Math.random().toString(36).slice(2),clone=x=>JSON.parse(JSON.stringify(x));
-const specs=[['growth','生長型',['停心 D','半停心 H','非停心 I']],['inflorescence','花序',['總狀 R','複總狀 C']],['color','成熟果色',['紅','橙','黃','綠','紫黑','粉','白','棕','其他']],['stripe','斑紋',['無','紅','綠','黃','其他']],['shape','果型',['扁平型','微扁形','球形','高球形','長筒形','橢圓形','心形','倒卵形','卵形','梨型']],['calyx','萼片大小',['大','中','小']],['tylcv','捲葉病徵',['有','無']],['wilt','青枯病徵',['有','無']],['spot','斑點病徵',['有','無']],['blight','疫病病徵',['有','無']],['ringCrack','環裂',['有','無']],['radialCrack','縱裂',['有','無']],['sunscald','日燒',['有','無']],['uneven','轉色不好',['有','無']],['window','開窗',['有','無']],['beautiful','果美',['有','無']]];
+const specs=[['growth','生長型',['停心 D','半停心 H','非停心 I']],['inflorescence','花序',['總狀 R','複總狀 C']],['color','成熟果色',['紅','橙','黃','綠','紫黑','粉','白','棕','其他']],['stripe','斑紋',['無','紅','綠','黃','其他']],['shape','果型',['扁平型','微扁形','球形','高球形','長筒形','橢圓形','心形','倒卵形','卵形','梨型']],['calyx','萼片大小',['大','中','小']],['tylcv','捲葉病徵',['有','無']],['wilt','青枯病徵',['有','無']],['spot','斑點病徵',['有','無']],['blight','疫病病徵',['有','無']],['ringCrack','環裂',['有','無']],['radialCrack','縱裂',['有','無']],['sunscald','日燒',['有','無']],['uneven','轉色不好',['有','無']],['window','開窗',['有','無']],['beautiful','果美',['有','無']],['plantingDate','定植日期',[]],['floweringDate','開花日期',[]],['fruitSetDate','結果日期',[]],['firstRipeDate','始熟日期',[]],['maturityDate','成熟日期',[]]];
 let db,lines={},subjects={},surveys={},active=null,editing=null,form={},scanMode='any',returnPage='home',stream=null,scanning=false,detector=null,scanTimer=null,scanSession=0,selectionSource=null,fieldmap=null,fieldmaps={},externalRecords={},lastInvalidCode="",lastInvalidAt=0;
+const TARGET_STAGES=[
+ {key:'plantingDate',label:'定植期'},
+ {key:'floweringDate',label:'開花期'},
+ {key:'fruitSetDate',label:'結果期'},
+ {key:'firstRipeDate',label:'始熟期'},
+ {key:'maturityDate',label:'成熟期'}
+];
+const TARGET_DISEASES=[
+ {key:'tylcv',label:'捲葉病',type:'disease'},
+ {key:'wilt',label:'青枯病',type:'disease'},
+ {key:'spot',label:'斑點病',type:'disease'},
+ {key:'blight',label:'疫病',type:'disease'}
+];
+const TARGETS=[...TARGET_STAGES,...TARGET_DISEASES];
+let targetKey='',targetDiseaseResult='有',targetSession=null,targetWriteBusy=false;
 let currentPage='home',editorBaseline='',lineBaseline='',pendingNavigation=null,allowNavigation=false;
 function editorSnapshot(){return JSON.stringify({date:$('surveyDate').value,note:$('surveyNote').value,form})}
 function dirtyState(){if(currentPage==='editor'&&editorBaseline&&editorSnapshot()!==editorBaseline)return 'editor';if(currentPage==='detail'&&subjects[active]?.kind==='line'&&$('quickLineText').value!==lineBaseline)return 'line';return ''}
@@ -110,7 +160,7 @@ $('resetAll').onclick=async()=>{
  if(typed!=='清除全部資料'){alert('未清除任何資料。');return}
  try{
   await new Promise((resolve,reject)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).clear();tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)});
-  lines={};subjects={};surveys={};fieldmap=null;fieldmaps={};externalRecords={};active=null;editing=null;form={};editorBaseline='';lineBaseline='';
+  lines={};subjects={};surveys={};fieldmap=null;fieldmaps={};externalRecords={};active=null;editing=null;form={};editorBaseline='';lineBaseline='';targetSession=null;targetKey='';targetDiseaseResult='有';
   $('fieldmapStatus').textContent='';$('externalStatus').textContent='';
   safeStorageRemove('tomatoSurveyDraft');safeStorageRemove('tomatoLastBackupAttempt');refreshBackupStatus();refreshMapSelect();refreshStats();show('home');toast('全部資料已清除，可開始新期作');
  }catch(err){alert('清除失敗：'+err.message)}
@@ -172,7 +222,7 @@ for(let r of records){let item=document.createElement('div');item.className='ite
 for(let r of external)container.append(externalCard(r));
 if(!records.length&&!external.length){let empty=document.createElement('p');empty.className='muted';empty.textContent='這株尚無調查紀錄';container.append(empty)}
 let btn=document.createElement('button');btn.textContent='進入 '+p.id+' 詳細頁（可新增／編輯）';btn.onclick=()=>openSubject('plant',p.id);container.append(btn)}
-// 調查版面 v2.1：緊湊格狀按鈕，保留舊資料欄位與既有代碼。
+// 調查版面 v2.2：緊湊格狀按鈕，保留舊資料欄位與既有代碼。
 function renderTraits(){
   const area=$('traitFields');area.innerHTML='';
   const section=(title)=>{let h=document.createElement('h3');h.className='trait-heading';h.textContent=title;area.append(h)};
@@ -264,6 +314,15 @@ function renderTraits(){
     performance.append(b);
   }
   area.append(performance);
+  section('生育進程日期（未調查請留空）');
+  const stages=document.createElement('div');stages.className='phenology-inputs';
+  for(const t of TARGET_STAGES){
+   const field=document.createElement('div'),label=document.createElement('label'),inp=document.createElement('input');
+   label.textContent=specs.find(x=>x[0]===t.key)?.[1]||t.label;inp.type='date';inp.value=form[t.key]||'';
+   inp.setAttribute('aria-label',label.textContent);inp.oninput=inp.onchange=()=>{form[t.key]=inp.value;saveDraft()};
+   field.append(label,inp);stages.append(field);
+  }
+  area.append(stages);
 }
 
 function openEditor(id){$('saveFailure').classList.add('hide');$('copySurveyFallback').classList.add('hide');$('copySurveyFallback').value='';if(id&&surveys[id]?.voided){alert('這筆調查已作廢，不能再編輯。如需修改，請先取消作廢。');return}editing=id;let s=subjects[active],r=id?surveys[id]:null;form=clone(r?.traits||{});if(['D','H','I'].includes(form.growth))form.growth=({D:'停心 D',H:'半停心 H',I:'非停心 I'})[form.growth];$('saveFailure').classList.add('hide');$('editorTitle').textContent=id?'修正既有調查':'新增一筆調查';$('editorInfo').textContent=(s.kind==='line'?'品系｜'+lineTitle(s):'單株｜'+s.id);$('editNotice').textContent=id?'這是修正原有紀錄：儲存後會保留修改前版本與修改時間。':'這是全新調查：即使同一天已調查過，仍會新增獨立紀錄。';$('surveyDate').value=r?.date||today();$('surveyNote').value=r?.note||'';renderTraits();$('uniformBlock').innerHTML='';$('uniformBlock').parentElement.querySelector('label[for]');for(let val of ['整齊','普通','不整齊']){let b=document.createElement('button');b.textContent=val;b.classList.toggle('active',form.uniformity===val);b.onclick=()=>{form.uniformity=form.uniformity===val?'':val;openUniform()};$('uniformBlock').append(b)}$('uniformBlock').previousElementSibling.classList.toggle('hide',s.kind!=='line');$('uniformBlock').classList.toggle('hide',s.kind!=='line');show('editor');editorBaseline=editorSnapshot()}
@@ -308,12 +367,161 @@ $('copySurvey').onclick=async()=>{
  try{await navigator.clipboard.writeText(text);toast('已複製調查內容，請貼到備忘錄保存')}
  catch(e){let area=$('copySurveyFallback');area.value=text;area.classList.remove('hide');area.focus();area.select();toast('無法自動複製；請長按下方文字，選擇「全選／複製」');}
 };
+// 單一目標掃描：每筆都與一般調查使用相同的 subjects/surveys，成功提交後才計入。
+function validTargetDate(date){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(String(date)))return false;
+ const d=new Date(date+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===date;
+}
+function targetConfig(){
+ const t=TARGETS.find(x=>x.key===targetKey),date=$('targetDate').value;
+ if(!t||!validTargetDate(date))return null;
+ return {key:t.key,label:t.label,date,value:t.type==='disease'?targetDiseaseResult:date,type:t.type||'stage'};
+}
+function targetDescription(c){return c.label+'｜'+c.date+(c.type==='disease'?'｜'+c.value+'病徵':'')}
+function sameTargetConfig(a,b){return !!a&&!!b&&a.key===b.key&&a.date===b.date&&a.value===b.value}
+function targetValidSaved(session=targetSession){
+ if(!session)return [];
+ return session.records.filter(id=>surveys[id]&&!surveys[id].voided);
+}
+function renderTargetSetup(){
+ for(const [id,list] of [['targetStages',TARGET_STAGES],['targetDiseases',TARGET_DISEASES]]){
+  const out=$(id);out.innerHTML='';
+  for(const t of list){
+   const b=document.createElement('button');b.type='button';
+   b.textContent=t.label;b.classList.toggle('active',t.key===targetKey);b.setAttribute('aria-pressed',String(t.key===targetKey));
+   b.onclick=()=>{if(targetKey!==t.key&&t.type==='disease')targetDiseaseResult='有';targetKey=t.key;renderTargetSetup()};out.append(b);
+  }
+ }
+ const t=TARGETS.find(x=>x.key===targetKey),disease=t?.type==='disease';
+ $('targetDiseaseValue').classList.toggle('hide',!disease);
+ for(const [id,val] of [['targetDiseaseYes','有'],['targetDiseaseNo','無']]){
+  $(id).classList.toggle('active',targetDiseaseResult===val);$(id).setAttribute('aria-pressed',String(targetDiseaseResult===val));
+ }
+ const c=targetConfig();
+ $('targetConfigSummary').textContent=c?targetDescription(c)+'；每個 QR 僅記錄此項目。':t?'請填寫有效日期。':'請選擇調查項目。';
+ $('targetStart').disabled=!c||targetWriteBusy;
+ $('targetStart').textContent=targetSession&&sameTargetConfig(targetSession.config,c)?'繼續連續掃描':'開始連續掃描';
+ $('targetSessionSummary').textContent=targetSession?'上一輪／本輪 '+targetDescription(targetSession.config)+'｜已儲存 '+targetValidSaved().length+' 筆。':'';
+}
+function openTargetPage(){
+ guardNavigation(()=>{
+  if(!$('targetDate').value)$('targetDate').value=today();
+  renderTargetSetup();show('target');
+ });
+}
+function createTargetSession(config){
+ const t=TARGETS.find(t=>t.key===config?.key);
+ if(!t||!validTargetDate(config.date)||t.type==='disease'&&!['有','無'].includes(config.value))throw Error('請選擇調查項目、有效日期及病徵結果');
+ // Frozen batch configuration prevents a change to a target/date mid-scan.
+ return {id:uuid(),config:{key:t.key,label:t.label,date:config.date,value:t.type==='disease'?config.value:config.date,type:t.type||'stage'},records:[],last:{kind:'',text:'等待掃描'}};
+}
+function beginTargetScan(){
+ const c=targetConfig();if(!c)return toast('請先選擇目標與有效日期');
+ if(!sameTargetConfig(targetSession?.config,c))targetSession=createTargetSession(c);
+ startScan('target');
+}
+function targetFeedback(kind,text,session=targetSession){
+ if(!session)return;
+ session.last={kind,text};
+ if(targetSession!==session)return;
+ const el=$('targetScanFeedback');el.className='target-feedback'+(kind?' '+kind:'');el.textContent=text;
+}
+function targetControls(){
+ const n=targetValidSaved().length;
+ $('targetUndo').disabled=targetWriteBusy||n===0;
+ // Do not allow a pending committed transaction to be interrupted or duplicate manual submits.
+ if(scanMode==='target'){
+  $('scanManualOK').disabled=targetWriteBusy;
+  $('stopScan').disabled=targetWriteBusy;
+  $('resumeScan').disabled=targetWriteBusy;
+ }
+}
+function renderTargetSession(){
+ if(!targetSession)return;
+ $('targetScanConfig').textContent=targetDescription(targetSession.config)+'（只記錄掃到的對象）';
+ $('targetScanCount').textContent='本次已儲存 '+targetValidSaved().length+' 筆';
+ const list=$('targetRecent');list.innerHTML='';
+ const recent=targetSession.records.slice(-30).reverse();
+ for(const id of recent){
+  const r=surveys[id];if(!r)continue;
+  const sub=subjects[r.subjectKey],label=sub?(sub.kind==='line'?'品系｜'+lineTitle(sub):'單株｜'+sub.id):r.subjectKey;
+  const div=document.createElement('div');if(r.voided)div.className='voided';
+  div.textContent=(r.voided?'已撤銷｜':'✓ ')+label+'｜'+r.date;
+  list.append(div);
+ }
+ if(!recent.length)list.textContent='尚無本次紀錄';
+ else if(targetSession.records.length>30){const note=document.createElement('div');note.textContent='僅顯示最近 30 筆，所有紀錄均已儲存。';list.append(note)}
+ targetFeedback(targetSession.last.kind,targetSession.last.text);
+ targetControls();
+}
+function targetSubjectForCode(code){
+ const kLine=subjectKey('line',code),kPlant=subjectKey('plant',code);
+ const line=subjects[kLine],plant=subjects[kPlant],knownLine=Object.prototype.hasOwnProperty.call(lines,code);
+ const lineFound=!!(line&&!line.deleted)||knownLine&&!line?.deleted,plantFound=!!(plant&&!plant.deleted);
+ if(lineFound&&plantFound)return {error:'同一識別碼同時存在品系與單株，請先確認資料，未儲存。'};
+ if(lineFound)return {key:kLine,kind:'line',id:code,label:'品系｜'+(line?lineTitle(line):lines[code].name||code),create:!line};
+ if(plantFound)return {key:kPlant,kind:'plant',id:code,label:'單株｜'+code,create:false};
+ return {error:line?.deleted||plant?.deleted?'此 QR 對應已移除的對象，未儲存。':'找不到此 QR：'+code+'。未建立新對象、未儲存。'};
+}
+function findTargetDuplicate(key,c){
+ return Object.values(surveys).some(r=>!r.voided&&r.subjectKey===key&&r.date===c.date&&r.traits?.[c.key]===c.value);
+}
+async function recordTargetCode(raw){
+ const session=targetSession;
+ if(!session||targetWriteBusy)return false;
+ const code=String(raw??'').trim();if(!code){targetFeedback('warn','請輸入或掃描 QR 內容');return false}
+ const c=session.config,sub=targetSubjectForCode(code);
+ if(sub.error){targetFeedback('error',sub.error,session);return false}
+ // 同對象、同日、同項目、同值的一筆有效調查已存在即略過；不同日期或不同值仍可獨立記錄。
+ if(findTargetDuplicate(sub.key,c)){
+  targetFeedback('warn','已記錄，略過重複｜'+sub.label,session);return false;
+ }
+ targetWriteBusy=true;targetControls();
+ const id=uuid(),t=now(),record={id,subjectKey:sub.key,date:c.date,traits:{[c.key]:c.value},note:'',created:t,updated:t,revisions:[],source:'single-target-scan',targetScan:{sessionId:session.id,key:c.key}};
+ // Known imported line may not yet have a subject. Only create it alongside the survey transaction.
+ try{
+  if(sub.create){const line=lines[code];ensureSubject('line',code,{name:line.name,pedigree:line.pedigree,season:line.season,location:line.location})}
+  surveys[id]=record;
+  await persist();
+ }catch(err){
+  delete surveys[id];if(sub.create)delete subjects[sub.key];
+  targetFeedback('error','儲存失敗，未記入｜'+sub.label+'。'+(err?.message||String(err))+'。請重新掃描／手動重試。',session);
+  if(scanMode==='target'){stopCamera();$('resumeScan').classList.remove('hide');$('scanStatus').textContent='已暫停相機，請確認資料儲存狀態後重試。'}
+  return false;
+ }finally{targetWriteBusy=false;targetControls()}
+ session.records.push(id);
+ targetFeedback('success','✓ 已儲存｜'+sub.label+'｜'+c.label+(c.type==='disease'?'：'+c.value:' '+c.date),session);
+ if(scanMode==='target')$('scanManual').value='';
+ renderTargetSession();refreshStats();
+ try{navigator.vibrate?.(90)}catch(e){}
+ return true;
+}
+async function undoTargetLast(){
+ if(!targetSession||targetWriteBusy)return;
+ const ids=targetValidSaved();const id=ids[ids.length-1];if(!id)return;
+ const r=surveys[id],sub=subjects[r.subjectKey],label=sub?(sub.kind==='line'?lineTitle(sub):sub.id):r.subjectKey;
+ if(!confirm('確定撤銷本次最後一筆：'+label+'？將標記作廢，保留歷史。'))return;
+ // Pause camera first: it cannot immediately re-record the QR while undo is being saved.
+ stopCamera();$('resumeScan').classList.remove('hide');$('scanStatus').textContent='相機已暫停。請移開 QR，再按重新啟動相機。';
+ const before=clone(r);targetWriteBusy=true;targetControls();
+ r.voidHistory=r.voidHistory||[];r.voidHistory.push({action:'作廢',at:now()});r.voided=true;r.voidAt=now();r.voidReason='單一目標掃描撤銷';r.updated=now();
+ try{
+  await persist();targetFeedback('warn','已撤銷（保留作廢紀錄）｜'+label);refreshStats();
+ }catch(err){surveys[id]=before;targetFeedback('error','撤銷失敗，原紀錄仍保留：'+(err?.message||String(err)))}
+ finally{targetWriteBusy=false;renderTargetSession()}
+}
+$('targetStart').onclick=beginTargetScan;
+$('targetBack').onclick=()=>show('home');
+$('targetDate').onchange=renderTargetSetup;
+$('targetDiseaseYes').onclick=()=>{targetDiseaseResult='有';renderTargetSetup()};
+$('targetDiseaseNo').onclick=()=>{targetDiseaseResult='無';renderTargetSetup()};
+$('targetUndo').onclick=undoTargetLast;
 function rejectScan(code,message){
  const t=Date.now();
  if(code!==lastInvalidCode||t-lastInvalidAt>=5000){lastInvalidCode=code;lastInvalidAt=t;if(message)toast(message)}
  return false;
 }
-async function handleCode(raw,mode=scanMode){let code=String(raw||'').trim();if(mode==='select'&&code===lastInvalidCode&&Date.now()-lastInvalidAt<5000)return false;if(!code){toast('請輸入 QR 內容');return false}if(mode==='select'&&lines[code]){let t=Date.now();if(lastInvalidCode!==code||t-lastInvalidAt>=5000){$('scanStatus').textContent='⚠️ 掃到品系牌，請改掃單株 QR（相機持續開啟）';lastInvalidCode=code;lastInvalidAt=t}return false}if(mode==='select'){let src=selectionSource;if(!src?.startsWith('line:')){return rejectScan(code,'請先掃描來源品系')}if(lines[code]){return rejectScan(code,'掃到品系牌，請改掃單株牌')}let existing=getSubject('plant',code);if(existing){if(existing.sourceKey!==src){return rejectScan(code,'⚠️ 此單株已屬於其他品系，已阻止重複配對')}stopCamera();openSubject('plant',code);return true}
+async function handleCode(raw,mode=scanMode){if(mode==='target'){await recordTargetCode(raw);return false}let code=String(raw||'').trim();if(mode==='select'&&code===lastInvalidCode&&Date.now()-lastInvalidAt<5000)return false;if(!code){toast('請輸入 QR 內容');return false}if(mode==='select'&&lines[code]){let t=Date.now();if(lastInvalidCode!==code||t-lastInvalidAt>=5000){$('scanStatus').textContent='⚠️ 掃到品系牌，請改掃單株 QR（相機持續開啟）';lastInvalidCode=code;lastInvalidAt=t}return false}if(mode==='select'){let src=selectionSource;if(!src?.startsWith('line:')){return rejectScan(code,'請先掃描來源品系')}if(lines[code]){return rejectScan(code,'掃到品系牌，請改掃單株牌')}let existing=getSubject('plant',code);if(existing){if(existing.sourceKey!==src){return rejectScan(code,'⚠️ 此單株已屬於其他品系，已阻止重複配對')}stopCamera();openSubject('plant',code);return true}
   // 單株編號不限制格式；僅要求非空白，並沿用既有的品系 QR 與重複配對檢查。
   if(!confirm('確認新增選拔單株？\n單株編號：'+code+'\n來源品系：'+(subjects[src]?.name||lines[src.slice(5)]?.name||src.slice(5))))return rejectScan(code,'已取消建立單株；5 秒內忽略相同 QR');
   let prevPlant=subjects[subjectKey('plant',code)]?clone(subjects[subjectKey('plant',code)]):null;ensureSubject('plant',code,{sourceKey:src});
@@ -321,9 +529,12 @@ async function handleCode(raw,mode=scanMode){let code=String(raw||'').trim();if(
 stopCamera();if(lines[code]){ensureSubject('line',code,{name:lines[code].name,pedigree:lines[code].pedigree,season:lines[code].season,location:lines[code].location});persist().then(()=>{refreshStats();openSubject('line',code)});return true}if(getSubject('plant',code)){openSubject('plant',code);return true}if(getSubject('line',code)){openSubject('line',code);return true}show('home');toast('找不到此 QR。新品系請先匯入田區圖 JSON；新單株請從來源品系按「選拔單株」');return true}
 async function startScan(mode){
   if(!allowNavigation&&dirtyState()){guardNavigation(()=>startScan(mode));return}
+  if(mode==='target'&&(!targetSession||targetWriteBusy))return;
   if(mode==='select'){selectionSource=active?.startsWith('line:')?active:subjects[active]?.sourceKey||null}
-  stopCamera();lastInvalidCode='';lastInvalidAt=0;scanMode=mode;returnPage=active?'detail':'home';show('scanner');
-  $('resumeScan').classList.add('hide');$('scanManual').value='';$('scannerTitle').textContent=mode==='select'?'掃描選拔單株 QR':'掃描品系／單株 QR';
+  stopCamera();lastInvalidCode='';lastInvalidAt=0;scanMode=mode;returnPage=mode==='target'?'target':active?'detail':'home';show('scanner');
+  $('resumeScan').classList.add('hide');$('scanManual').value='';$('scannerTitle').textContent=mode==='target'?'單一目標連續掃描':mode==='select'?'掃描選拔單株 QR':'掃描品系／單株 QR';
+  $('targetScanPanel').classList.toggle('hide',mode!=='target');
+  if(mode==='target')renderTargetSession();else{$('scanManualOK').disabled=false;$('stopScan').disabled=false;$('resumeScan').disabled=false}
   const status=$('scanStatus');status.textContent='正在啟動相機…';
   if(!navigator.mediaDevices?.getUserMedia){status.textContent='無法使用相機：請使用 HTTPS 的 GitHub Pages，並允許 Safari 相機權限。';return}
   let mySession=++scanSession;
@@ -331,13 +542,13 @@ async function startScan(mode){
     let useNative=false;
     if('BarcodeDetector' in window){try{detector=new BarcodeDetector({formats:['qr_code']});useNative=true}catch(e){}}
     if(!useNative && typeof window.jsQR!=='function'){
-      status.textContent='離線解碼元件尚未載入。首次使用需連網載入一次，或改用手動輸入。';return;
+      status.textContent='離線解碼元件尚未載入。首次使用需連網載入一次，或改用手動輸入。';$('resumeScan').classList.remove('hide');return;
     }
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
-    if(mySession!==scanSession){stream.getTracks().forEach(t=>t.stop());stream=null;return}
-    let video=$('camera');video.srcObject=stream;await video.play();scanning=true;
-    status.textContent='請將 QR Code 放在畫面中央（辨識成功會自動開啟紀錄）';
-    let busy=false;
+    const openedStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+    if(mySession!==scanSession){openedStream.getTracks().forEach(t=>t.stop());return}
+    stream=openedStream;let video=$('camera');video.srcObject=stream;await video.play();if(mySession!==scanSession)return;scanning=true;
+    status.textContent=mode==='target'?'將 QR 放於畫面中央；出現「已儲存」後可直接掃下一個。':'請將 QR Code 放在畫面中央（辨識成功會自動開啟紀錄）';
+    let busy=false,lastFrameCode='',emptyFrames=0;
     const loop=async()=>{
       if(!scanning||mySession!==scanSession)return;
       if(!busy&&video.readyState>=2){
@@ -350,13 +561,19 @@ async function startScan(mode){
             let w=video.videoWidth,h=video.videoHeight;
             if(w&&h){let scale=Math.min(1,850/Math.max(w,h));canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);ctx.drawImage(video,0,0,canvas.width,canvas.height);let im=ctx.getImageData(0,0,canvas.width,canvas.height);value=window.jsQR(im.data,im.width,im.height,{inversionAttempts:'attemptBoth'})?.data||''}
           }
-          if(value){navigator.vibrate?.(90);let accepted=await handleCode(value,mode);if(accepted)return}
+          if(mySession!==scanSession)return;
+          if(mode==='target'){
+            if(value){
+              emptyFrames=0;
+              if(value!==lastFrameCode&&!targetWriteBusy){lastFrameCode=value;await recordTargetCode(value)}
+            }else if(++emptyFrames>=4)lastFrameCode='';
+          }else if(value){navigator.vibrate?.(90);let accepted=await handleCode(value,mode);if(accepted)return}
         }catch(e){status.textContent='掃描中：'+e.message}
         finally{busy=false}
       }
       if(scanning&&mySession===scanSession)scanTimer=setTimeout(loop,140);
     };loop();
-  }catch(e){stopCamera();status.textContent='相機啟動失敗：'+e.message+'。請檢查 Safari 相機權限。'}
+  }catch(e){if(mySession===scanSession){stopCamera();status.textContent='相機啟動失敗：'+e.message+'。請檢查 Safari 相機權限。';$('resumeScan').classList.remove('hide')}}
 }
 function stopCamera(){scanning=false;scanSession++;if(scanTimer)clearTimeout(scanTimer);scanTimer=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('camera').srcObject=null}
 let findLimit=100;
@@ -420,7 +637,7 @@ $('findMore').onclick=()=>{findLimit+=100;renderFind()};
 
 function saveFile(name,blob){let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
 $('exportJSON').onclick=async()=>{
- let data={format:'tomato-selection-v3',schemaVersion:'2.1',exportedAt:now(),lines,subjects,surveys,fieldmaps,externalRecords};
+ let data={format:'tomato-selection-v3',schemaVersion:'2.2',exportedAt:now(),lines,subjects,surveys,fieldmaps,externalRecords};
  let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),file=new File([blob],`番茄選拔備份_${today()}.json`,{type:'application/json'});
  safeStorageSet('tomatoLastBackupAttempt',now());refreshBackupStatus();
  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});toast('已交由分享介面，請確認實際儲存成功');return}catch(e){if(e.name==='AbortError')return}}
@@ -758,8 +975,8 @@ function workbookSheets(maps=Object.values(fieldmaps)){
   for(let bed=1;bed<=layout.bedCount;bed++)rows[d.bedLabelRow-1][(bed-1)*3]='第 '+bed+' 畦';
   for(const c of layout.cells)if(c.qr!==null){
    const x=cells.get(c.row+':'+c.column);
-   const runs=[{text:x.name,color:'FF245E49'}];
-   if(x.ids.length)runs.push({text:'\n'+x.ids.join('、'),color:'FF234F91'});
+   const runs=[{text:x.name,color:'FF000000'}];
+   if(x.ids.length)runs.push({text:'\n'+x.ids.join('、'),color:'FFB91C1C'});
    richCells[c.row+':'+c.column]=runs;
    rows[c.row-1][c.column-1]=runs.map(run=>run.text).join('');
   }
@@ -792,7 +1009,7 @@ function makeXlsx(sheets){
  entries.push(['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+valid.map((sh,i)=>'<sheet name="'+xesc(sh.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>']);
  entries.push(['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+valid.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId'+(valid.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>']);
  // style 0: no fill (fillId=0), wrap text, top align.
- entries.push(['xl/styles.xml','<?xml version="1.0" encoding="UTF-8"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="12"/><name val="Arial"/></font><font><b/><sz val="12"/><name val="Arial"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>']);
+ entries.push(['xl/styles.xml','<?xml version="1.0" encoding="UTF-8"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="12"/><name val="Arial"/></font><font><b/><sz val="12"/><name val="Arial"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>']);
  valid.forEach((sh,i)=>entries.push(['xl/worksheets/sheet'+(i+1)+'.xml',sheetXML(sh)]));
  return zipStore(entries);
 }
@@ -839,7 +1056,7 @@ function fieldExchange(map){
  const selectedExternal=Object.fromEntries(Object.entries(externalRecords).filter(([,r])=>qrs.has(r.lineQr)||Object.hasOwn(selectedSubjects,'plant:'+r.plantId)));
  const prior=isObject(data.selectionRecorder)?data.selectionRecorder:{};
  const legacyLookupIncomplete=!isObject((wrapped?map.rawOriginal?.data:map.rawOriginal)?.lookup);
- data.selectionRecorder={...prior,...(legacyLookupIncomplete?{legacyLookupCompleteness:'未知：舊版未附完整 QR 製牌資料，僅保留現有對照與已掃描資料'}:{}),format:'tomato-selection-v3',schemaVersion:'2.1',exportedAt:now(),lines:Object.fromEntries([...qrs].filter(q=>lines[q]).map(q=>[q,clone(lines[q])])),subjects:selectedSubjects,surveys:selectedSurveys,externalRecords:selectedExternal,selectedPlantsByLineQr:Object.fromEntries([...index].map(([qr,x])=>[qr,x.ids]))};
+ data.selectionRecorder={...prior,...(legacyLookupIncomplete?{legacyLookupCompleteness:'未知：舊版未附完整 QR 製牌資料，僅保留現有對照與已掃描資料'}:{}),format:'tomato-selection-v3',schemaVersion:'2.2',exportedAt:now(),lines:Object.fromEntries([...qrs].filter(q=>lines[q]).map(q=>[q,clone(lines[q])])),subjects:selectedSubjects,surveys:selectedSurveys,externalRecords:selectedExternal,selectedPlantsByLineQr:Object.fromEntries([...index].map(([qr,x])=>[qr,x.ids]))};
  return result;
 }
 $('mapExchange').onclick=async()=>{
@@ -935,7 +1152,7 @@ $('externalFile').onchange=async e=>{
   e.target.value='';
 };
 
-$('homeScan').onclick=()=>startScan('any');$('navScan').onclick=()=>startScan('any');$('homeOpen').onclick=()=>handleCode($('homeCode').value,'any');$('homeCode').onkeydown=e=>{if(e.key==='Enter')handleCode(e.target.value,'any')};$('detailBack').onclick=()=>startScan('any');$('editorBack').onclick=()=>guardNavigation(renderDetail);$('stopScan').onclick=()=>{stopCamera();show(returnPage)};$('resumeScan').onclick=()=>startScan(scanMode);$('scanManualOK').onclick=()=>handleCode($('scanManual').value);$('scanManual').onkeydown=e=>{if(e.key==='Enter')handleCode(e.target.value)};$('homeFind').onclick=$('navFind').onclick=()=>{renderFind();show('find')};$('findInput').oninput=()=>{findLimit=100;renderFind()};$('findBack').onclick=()=>show('home');$('homeData').onclick=$('navData').onclick=()=>{refreshStats();show('data')};$('dataBack').onclick=()=>show('home');
+$('homeTarget').onclick=$('navTarget').onclick=openTargetPage;$('homeScan').onclick=()=>startScan('any');$('navScan').onclick=()=>startScan('any');$('homeOpen').onclick=()=>handleCode($('homeCode').value,'any');$('homeCode').onkeydown=e=>{if(e.key==='Enter')handleCode(e.target.value,'any')};$('detailBack').onclick=()=>startScan('any');$('editorBack').onclick=()=>guardNavigation(renderDetail);$('stopScan').onclick=()=>{if(targetWriteBusy)return toast('請等候儲存完成');stopCamera();if(returnPage==='target')renderTargetSetup();show(returnPage)};$('resumeScan').onclick=()=>startScan(scanMode);$('scanManualOK').onclick=()=>handleCode($('scanManual').value);$('scanManual').onkeydown=e=>{if(e.key==='Enter')handleCode(e.target.value)};$('homeFind').onclick=$('navFind').onclick=()=>{renderFind();show('find')};$('findInput').oninput=()=>{findLimit=100;renderFind()};$('findBack').onclick=()=>show('home');$('homeData').onclick=$('navData').onclick=()=>{refreshStats();show('data')};$('dataBack').onclick=()=>show('home');
 (async()=>{try{db=await openDB();await migrate();refreshMapSelect();refreshStats();refreshBackupStatus();setTimeout(restoreDraft,500);if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});$('dbstate').textContent='本機資料庫就緒'}catch(e){$('dbstate').textContent='資料庫異常';alert('無法啟用本機資料庫：'+e.message)}})();
 if('serviceWorker' in navigator && location.protocol==='https:'){
  navigator.serviceWorker.register('./sw.js').then(async()=>{

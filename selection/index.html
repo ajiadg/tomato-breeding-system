@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#245e49"><title>番茄田間選拔記錄器 v2.2</title><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#245e49"><title>番茄田間選拔記錄器 v2.3</title><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;color:#20332b;background:#f2f5f2}*{box-sizing:border-box}body{margin:0}header{position:sticky;top:0;background:#245e49;color:#fff;padding:12px 16px;z-index:5}header strong{font-size:20px}header small{display:block;opacity:.88;margin-top:3px}main{max-width:800px;margin:auto;padding:12px 12px 90px}section,.panel{background:#fff;border:1px solid #d9e3db;border-radius:15px;padding:16px;margin-bottom:12px}h2{margin:0 0 12px;font-size:21px}h3{font-size:17px;margin:18px 0 9px}.muted{color:#617369;font-size:14px;line-height:1.6}.hide{display:none!important}button{font:inherit;border:1px solid #b9c9bf;background:white;color:#1e4937;border-radius:12px;padding:13px 15px;min-height:48px;font-weight:650;cursor:pointer}button.primary{background:#246b4d;border-color:#246b4d;color:#fff}button.big{min-height:66px;font-size:19px;width:100%;margin:6px 0}button.warn{color:#963e1c;border-color:#e5c9b9}button:disabled{opacity:.4}input,textarea{font:inherit;border:1px solid #bccbc1;border-radius:10px;padding:12px;width:100%;background:#fff;color:#20332b;min-height:48px}textarea{min-height:90px}label{display:block;font-weight:650;margin:12px 0 6px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.bar{display:flex;align-items:center;justify-content:space-between;gap:8px}.bar button{flex:0 0 auto}.tag{display:inline-block;background:#e7f0e8;border-radius:100px;padding:5px 10px;font-size:13px}.item{border:1px solid #e0e9e2;border-radius:12px;padding:12px;margin:9px 0}.item button{margin:4px}.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.choice button{min-height:55px;padding:8px}.choice button.active{background:#d5eadd;border:2px solid #23734e}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.three input{text-align:center}.sticky{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px #0002;gap:7px;z-index:5}.sticky button{flex:1;font-size:14px;padding:10px 5px}#camera{width:100%;max-height:50vh;background:#182820;border-radius:12px}#toast{position:fixed;bottom:86px;left:12px;right:12px;background:#183b2b;color:white;padding:12px;border-radius:10px;display:none;z-index:9;text-align:center}.note{background:#f1f6f2;padding:12px;border-radius:10px;margin:10px 0}.danger{color:#a53e26}.history{border-left:3px solid #d4e5d9;margin:10px 0;padding:8px 12px}.sub{font-size:13px;color:#607266}.section-title{font-weight:750;font-size:18px}a{color:#1b6547}@media print{header,.sticky,.bar button,#mapPrint,#mapExcel,#mapBack,main>section:not(#fieldmap),#fieldmap>p{display:none!important}main{max-width:none;padding:0}#fieldmap{display:block!important;border:0}#mapRows .panel{break-inside:avoid;page-break-inside:avoid}#mapRows .item{margin:3px 0;padding:5px;font-size:12px}}@media(max-width:420px){header strong{font-size:18px}main{padding:9px 9px 90px}.panel,section{padding:12px}}
 #unsavedDialog{border:1px solid #a5b9a9;border-radius:16px;max-width:min(92vw,440px);padding:22px;box-shadow:0 8px 40px #0005}#unsavedDialog::backdrop{background:#0007}#unsavedDialog .row{margin-top:16px}#unsavedDialog button{flex:1} .plant-preview{margin:8px 0 12px 12px;border-left:4px solid #b9d6c5;padding:10px;background:#f5f9f6;border-radius:8px}.plant-preview .item{background:white}
 
@@ -67,21 +67,56 @@
 .phenology-inputs label{font-size:14px;margin:3px 0 4px}
 .phenology-inputs input{min-width:0;padding:8px;font-size:14px}
 @media print{.standard-map .plot-cell{border:1px solid #000}}
-</style><script defer crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script></head><body><header><strong>🍅 番茄田間選拔記錄器 v2.2</strong><small>掃 QR → 查看／調查 → 選拔下一株｜本機儲存｜離線掃碼須先測試</small></header><main>
+
+.target-next{min-height:100px!important;font-size:25px!important;margin:12px 0 14px!important}
+.target-scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.target-scope button{min-height:52px;font-size:15px;padding:5px 2px;white-space:normal}
+.target-scope button.active{background:#d5eadd;border:2px solid #23734e;color:#164e39}
+#targetReadyRecentBox{margin:12px 0;padding:9px 10px;border:1px solid #dce6df;border-radius:10px}
+#targetReadyRecentBox summary{font-size:15px;font-weight:650;cursor:pointer;padding:4px}
+#targetReadyRecent{font-size:14px;max-height:240px;overflow:auto;line-height:1.5;overflow-wrap:anywhere}
+#targetReadyRecent>div{border-top:1px solid #e4ebe6;padding:5px 0}
+#targetReadyRecent .voided{text-decoration:line-through;color:#9c5549}
+.phenology-card{border:1px solid #ccdcd1;border-radius:12px;padding:12px;background:#f9fcfa;margin:10px 0 14px}
+.phenology-card h3{margin:0 0 8px}
+.phenology-planting{font-size:15px;font-weight:700;overflow-wrap:anywhere;margin-bottom:7px}
+.phenology-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.phenology-metric{background:#edf4ef;border-radius:8px;padding:8px 5px;min-width:0;text-align:center}
+.phenology-metric .metric-title{font-size:13px;font-weight:650}
+.phenology-metric .metric-value{font-size:22px;font-weight:800;color:#245e49;margin:5px 0;line-height:1.2}
+.phenology-metric .metric-value.missing{font-size:15px;font-weight:650;color:#617369}
+.phenology-metric .metric-value.invalid{font-size:14px;color:#9c2525}
+.phenology-metric .metric-date{font-size:12px;color:#52665b;overflow-wrap:anywhere}
+.phenology-context{font-size:12px;color:#52665b;margin:4px 0 8px;line-height:1.5}
+.phenology-warning{color:#91450d;font-size:13px;line-height:1.5;margin-top:8px}
+.phenology-inherited{background:#f1f6f2;padding:8px;border-radius:8px;margin:4px 0 8px;font-size:14px}
+@media(max-width:360px){.phenology-metric .metric-value{font-size:19px}.phenology-metric .metric-title{font-size:12px}}
+</style><script defer crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script></head><body><header><strong>🍅 番茄田間選拔記錄器 v2.3</strong><small>掃 QR → 查看／調查 → 選拔下一株｜本機儲存｜離線掃碼須先測試</small></header><main>
 <section id="home"><div class="bar"><h2>田間巡查</h2><span id="dbstate" class="tag">啟動中</span></div><button id="homeScan" class="primary big">▣ 掃描品系／單株 QR</button><button id="homeTarget" class="big target-entry">單一目標掃描</button><p class="muted">掃描既有牌可直接查看歷史紀錄；掃到品系後，可不填調查直接選拔單株。</p><label>掃不到 QR？輸入識別碼</label><div class="row"><input id="homeCode" placeholder="QR 內容／單株編號"><button id="homeOpen">開啟</button></div><div class="note" id="homeStats"></div><div class="row"><button id="homeFind">搜尋紀錄</button><button id="homeData">資料管理</button></div></section>
-<section id="detail" class="hide"><div class="bar"><h2 id="detailTitle"></h2><button id="detailBack">掃下一個</button></div><div id="detailInfo" class="note"></div><div id="quickLine" class="hide"><label>品系觀察紀錄（可留空直接選拔）</label><textarea id="quickLineText" placeholder="直接輸入這個品系的觀察，例如：生長整齊、果實大小不一致…"></textarea><button class="primary big" id="quickLineSave">儲存品系觀察</button></div><div id="detailActions"></div><h3>匯入的單株／品系調查</h3><div id="externalDetail"></div><h3>田間調查紀錄</h3><div id="detailRecords"></div></section>
+<section id="detail" class="hide"><div class="bar"><h2 id="detailTitle"></h2><button id="detailBack">掃下一個</button></div><div id="detailInfo" class="note"></div><div id="detailPhenology"></div><div id="quickLine" class="hide"><label>品系觀察紀錄（可留空直接選拔）</label><textarea id="quickLineText" placeholder="直接輸入這個品系的觀察，例如：生長整齊、果實大小不一致…"></textarea><button class="primary big" id="quickLineSave">儲存品系觀察</button></div><div id="detailActions"></div><h3>匯入的單株／品系調查</h3><div id="externalDetail"></div><h3>田間調查紀錄</h3><div id="detailRecords"></div></section>
 <section id="editor" class="hide"><div class="bar"><h2 id="editorTitle">新增調查</h2><button id="editorBack">返回</button></div><div id="editorInfo" class="note"></div><p id="editNotice" class="muted"></p><label>調查日期</label><input type="date" id="surveyDate"><div id="traitFields"></div><label>整體整齊度（品系）</label><div id="uniformBlock" class="choice"></div><label>調查備註／選拔原因</label><textarea id="surveyNote" placeholder="自由記錄觀察內容"></textarea><button class="primary big" id="saveSurvey">儲存這筆調查</button><div id="saveFailure" class="note danger hide" role="alert"><b>尚未成功儲存，資料仍保留在畫面上。</b><p id="saveFailureText"></p><button id="retrySave" class="primary big">重新儲存</button><button id="copySurvey" class="big">複製本次調查資料</button><textarea id="copySurveyFallback" class="hide" readonly aria-label="可手動複製的調查資料" style="min-height:180px;white-space:pre-wrap"></textarea></div></section>
 <section id="target" class="hide">
 <div class="bar"><h2>單一目標掃描</h2><button id="targetBack">返回</button></div>
-<p class="muted">先選定單一項目與日期。掃到已知品系或單株 QR 後即儲存一筆，不必開啟個別編輯頁。</p>
+<div id="targetReady" class="hide">
+<div id="targetReadyConfig" class="note target-config"></div>
+<div id="targetReadyFeedback" class="target-feedback" role="status" aria-live="polite">等待掃描</div>
+<div id="targetReadyCount" class="target-count">本次已儲存 0 筆</div>
+<button id="targetNext" class="primary big target-next">▣ 掃描下一個</button>
+<div class="row"><button id="targetChange" type="button">更換調查目標</button><button id="targetReadyUndo" class="warn" type="button" disabled>撤銷上一筆</button></div>
+<details id="targetReadyRecentBox"><summary>本次已儲存紀錄</summary><div id="targetReadyRecent"></div></details>
+</div>
+<div id="targetSettings">
+<p class="muted">先選定項目、日期與掃描對象。每掃描並儲存一筆即關閉相機，按一下「掃描下一個」再開始。</p>
 <label for="targetDate">調查／事件日期</label><input type="date" id="targetDate">
+<label>掃描對象</label><div id="targetScope" class="target-scope"><button id="targetScopeBoth" type="button">品系＋單株</button><button id="targetScopeLine" type="button">只掃品系</button><button id="targetScopePlant" type="button">只掃選拔單株</button></div>
+<p id="targetScopeNote" class="muted">只記錄已建立的對象，不會連帶套用同品系其他單株。</p>
 <h3>生育進程</h3><div id="targetStages" class="target-grid"></div>
 <h3>病徵</h3><div id="targetDiseases" class="target-grid"></div>
 <div id="targetDiseaseValue" class="hide"><label>病徵記錄結果</label><div class="choice"><button id="targetDiseaseYes" type="button">有</button><button id="targetDiseaseNo" type="button">無</button></div><p class="muted">只記錄掃到的對象；未掃描者不會被標示為無病徵。</p></div>
 <div class="note" id="targetConfigSummary">請選擇調查項目</div>
-<button id="targetStart" class="primary big" disabled>開始連續掃描</button>
+<button id="targetStart" class="primary big" disabled>開始掃描</button>
 <div id="targetSessionSummary" class="muted"></div>
-</section>
+</div></section>
 <section id="scanner" class="hide"><div class="bar"><h2 id="scannerTitle">掃描 QR</h2><button id="stopScan">關閉</button></div><div id="targetScanPanel" class="hide"><div id="targetScanConfig" class="note target-config"></div><div id="targetScanFeedback" class="target-feedback" role="status" aria-live="polite">等待掃描</div><div class="row"><div id="targetScanCount" class="target-count">本次已儲存 0 筆</div><button id="targetUndo" class="warn" disabled>撤銷上一筆</button></div><details id="targetRecentBox"><summary>本次已儲存紀錄</summary><div id="targetRecent"></div></details></div><video id="camera" playsinline muted autoplay></video><button id="resumeScan" class="big hide">重新啟動相機</button><canvas id="scanCanvas" class="hide"></canvas><p id="scanStatus" class="muted">正在啟動相機…</p><label>手動輸入 QR 內容</label><input id="scanManual" placeholder="完整 QR 識別碼"><button class="primary big" id="scanManualOK">確認識別碼</button></section>
 <section id="find" class="hide"><div class="bar"><h2>搜尋品系／單株</h2><button id="findBack">返回</button></div><input id="findInput" placeholder="輸入品系名稱、QR、單株編號"><div id="findLegend"><span class="line">■ 品系</span><span class="plant">■ 選拔單株</span></div><div id="findResults"></div><button id="findMore" class="big hide">載入更多結果</button></section>
 <section id="data" class="hide"><div class="bar"><h2>資料管理</h2><button id="dataBack">返回</button></div><p class="note">離線使用：請先在有網路時開啟本頁、確認離線快取已安裝，再於 Safari「分享 → 加入主畫面」。離線前務必實際測試掃碼。</p><p id="offlineStatus" class="muted">正在確認離線快取…</p><h3>匯入 JSON 資料</h3><p class="muted">一個入口，可同時選擇多份田區圖、完整備份或其他調查工具 JSON。系統依內容辨識，保留原始田區圖資料。</p><input id="unifiedJSON" type="file" accept=".json,application/json" multiple><p id="unifiedStatus" class="muted"></p><input id="fieldmapFile" class="hide" type="file" accept=".json"><p id="fieldmapStatus" class="muted"></p><input id="externalFile" class="hide" type="file" accept=".json"><p id="externalStatus" class="muted"></p><input id="jsonFile" class="hide" type="file" accept=".json"><h3>選拔結果田區圖</h3><label>選擇田區</label><select id="mapSelect"></select><button id="viewFieldmap" class="primary big">查看選拔結果田區圖</button><button id="mapExcelAll" class="big">分享全部田區 Excel 田區圖</button><p id="excelShareStatus" class="muted"></p><button id="externalView" class="big">查看匯入調查及未配對資料</button><h3>備份與還原</h3><button id="exportJSON" class="primary big">匯出完整 JSON 備份</button><p class="muted">包含完整田區圖原始 JSON、品系、選拔單株、調查及外部資料。建議每次調查後備份。</p><h3>資料狀態</h3><div id="dataStats" class="note"></div><p id="backupStatus" class="muted">尚未在此裝置確認備份</p><h3>新期作：總清除</h3><p class="muted">永久清除本裝置的所有品系、單株、調查、田區圖及外部調查資料。請先匯出完整 JSON 備份，確認已保存成功。</p><button id="resetAll" class="big warn">清除全部資料，開始新期作</button></section>
@@ -106,7 +141,7 @@ const TARGET_DISEASES=[
  {key:'blight',label:'疫病',type:'disease'}
 ];
 const TARGETS=[...TARGET_STAGES,...TARGET_DISEASES];
-let targetKey='',targetDiseaseResult='有',targetSession=null,targetWriteBusy=false;
+let targetKey='',targetDiseaseResult='有',targetScope='both',targetSession=null,targetWriteBusy=false,targetReady=false;
 let currentPage='home',editorBaseline='',lineBaseline='',pendingNavigation=null,allowNavigation=false;
 function editorSnapshot(){return JSON.stringify({date:$('surveyDate').value,note:$('surveyNote').value,form})}
 function dirtyState(){if(currentPage==='editor'&&editorBaseline&&editorSnapshot()!==editorBaseline)return 'editor';if(currentPage==='detail'&&subjects[active]?.kind==='line'&&$('quickLineText').value!==lineBaseline)return 'line';return ''}
@@ -160,7 +195,7 @@ $('resetAll').onclick=async()=>{
  if(typed!=='清除全部資料'){alert('未清除任何資料。');return}
  try{
   await new Promise((resolve,reject)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).clear();tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)});
-  lines={};subjects={};surveys={};fieldmap=null;fieldmaps={};externalRecords={};active=null;editing=null;form={};editorBaseline='';lineBaseline='';targetSession=null;targetKey='';targetDiseaseResult='有';
+  lines={};subjects={};surveys={};fieldmap=null;fieldmaps={};externalRecords={};active=null;editing=null;form={};editorBaseline='';lineBaseline='';targetSession=null;targetKey='';targetDiseaseResult='有';targetScope='both';targetReady=false;
   $('fieldmapStatus').textContent='';$('externalStatus').textContent='';
   safeStorageRemove('tomatoSurveyDraft');safeStorageRemove('tomatoLastBackupAttempt');refreshBackupStatus();refreshMapSelect();refreshStats();show('home');toast('全部資料已清除，可開始新期作');
  }catch(err){alert('清除失敗：'+err.message)}
@@ -172,10 +207,81 @@ function surveyFor(key){return Object.values(surveys).filter(x=>x.subjectKey===k
 function csvParse(t){t=t.replace(/^\uFEFF/,'');let rows=[],row=[],v='',quoted=false;for(let i=0;i<t.length;i++){let c=t[i];if(c==='"'){if(quoted&&t[i+1]==='"'){v+='"';i++}else quoted=!quoted}else if(c===','&&!quoted){row.push(v);v=''}else if((c==='\r'||c==='\n')&&!quoted){if(c==='\r'&&t[i+1]==='\n')i++;row.push(v);if(row.some(x=>x.trim()))rows.push(row);row=[];v=''}else v+=c}row.push(v);if(row.some(x=>x.trim()))rows.push(row);return rows}
 function csvToLines(text){let rows=csvParse(text),h=rows.shift()?.map(x=>x.trim())||[],qi=h.indexOf('QR識別碼'),ni=h.indexOf('田間名稱'),pi=h.indexOf('雜交組合'),si=h.indexOf('作期'),li=h.indexOf('栽培場所');if(qi<0||ni<0)throw Error('CSV 缺少 QR識別碼 或 田間名稱 欄位');let count=0;for(let r of rows){let qr=(r[qi]||'').trim(),name=(r[ni]||'').trim();if(!qr||!name)continue;let entry={qr,name,pedigree:r[pi]||'',season:r[si]||'',location:r[li]||''};if(lines[qr]&&JSON.stringify(lines[qr])!==JSON.stringify(entry))throw Error('QR '+qr+' 已有不同資料，已中止');if(!lines[qr])count++;lines[qr]=entry;ensureSubject('line',qr,{name,pedigree:entry.pedigree,season:entry.season,location:entry.location})}return count}
 function refreshStats(){let lc=Object.values(subjects).filter(x=>x.kind==='line'&&!x.deleted).length,pc=Object.values(subjects).filter(x=>x.kind==='plant'&&!x.deleted).length,sc=Object.values(surveys).filter(r=>!r.voided).length;let ec=Object.values(externalRecords).length;let s=`已載入 ${Object.keys(lines).length} 筆品系 QR；品系 ${lc}、單株 ${pc}、有效調查 ${sc} 筆、外部調查 ${ec} 筆`+(Object.keys(fieldmaps).length?`；田區 ${Object.keys(fieldmaps).length} 個、配置 ${Object.values(fieldmaps).reduce((n,m)=>n+m.scans.length,0)} 筆`:''); $('homeStats').textContent=s;$('dataStats').textContent=s}
+// 日期皆採日曆日（UTC midnight subtraction avoids daylight-saving and time-of-day errors）。
+function calendarDays(start,end){
+ if(!validTargetDate(start)||!validTargetDate(end))return null;
+ const days=(Date.parse(end+'T00:00:00Z')-Date.parse(start+'T00:00:00Z'))/86400000;
+ return Number.isInteger(days)?days:null;
+}
+function recordedDates(subjectKey,trait){
+ return Object.values(surveys).filter(r=>!r.voided&&r.subjectKey===subjectKey&&validTargetDate(r.traits?.[trait]))
+  .map(r=>({date:r.traits[trait],time:String(r.updated||r.created||''),id:r.id}));
+}
+function firstRecordedDate(key,trait){
+ const all=recordedDates(key,trait).map(x=>x.date).sort();
+ // A milestone preceding planting is shown as a chronology warning, not silently replaced by a later observation.
+ return all[0]||'';
+}
+function plantingForLine(lineKey){
+ if(!lineKey||!lineKey.startsWith('line:'))return {date:'',source:'無來源品系',warning:''};
+ const qr=lineKey.slice(5);
+ const manual=recordedDates(lineKey,'plantingDate').sort((a,b)=>b.time.localeCompare(a.time)||String(b.id).localeCompare(String(a.id)));
+ if(manual.length){
+  const distinct=[...new Set(manual.map(x=>x.date))];
+  return {date:manual[0].date,source:'品系定植調查',warning:distinct.length>1?'有多筆不同的品系定植日期，暫採最近更新的有效紀錄，請核對。':''};
+ }
+ // Normalize backed-up historical maps without altering them. Scan-specific date outranks field default.
+ const matches=[];
+ for(const map of Object.values(fieldmaps)){
+  const scan=map.scans?.find(x=>String(x.qr)===qr);
+  if(!scan)continue;
+  const raw=map.rawOriginal?.data||map.rawOriginal||{};
+  const originalScan=raw.scans?.find(x=>String(x.qr)===qr);
+  const scanDate=validTargetDate(scan.plantDate)?scan.plantDate:originalScan?.plantDate;
+  const defaultDate=validTargetDate(map.plantDate)?map.plantDate:raw.plantDate;
+  if(validTargetDate(scanDate))matches.push({date:scanDate,source:'田區圖：品系定植日期',priority:2});
+  else if(validTargetDate(defaultDate))matches.push({date:defaultDate,source:'田區圖：田區預設定植日期（請確認）',priority:1});
+ }
+ if(!matches.length)return {date:'',source:'尚無定植日期',warning:''};
+ const topPriority=Math.max(...matches.map(x=>x.priority));
+ const best=matches.filter(x=>x.priority===topPriority);
+ if(new Set(best.map(x=>x.date)).size>1)return {date:'',source:'定植日期衝突',warning:'同一品系有不同匯入日期，請先在品系調查中確認定植日期。'};
+ return {...best[0],warning:''};
+}
+function phenologyFor(key){
+ const sub=subjects[key],isPlant=sub?.kind==='plant';
+ const lineKey=isPlant?sub.sourceKey:key;
+ const planting=plantingForLine(lineKey);
+ const dates={floweringDate:firstRecordedDate(key,'floweringDate'),fruitSetDate:firstRecordedDate(key,'fruitSetDate'),firstRipeDate:firstRecordedDate(key,'firstRipeDate'),maturityDate:firstRecordedDate(key,'maturityDate')};
+ const metrics=[
+  {label:'開花天數',start:planting.date,end:dates.floweringDate,days:calendarDays(planting.date,dates.floweringDate)},
+  {label:'結果天數',start:planting.date,end:dates.fruitSetDate,days:calendarDays(planting.date,dates.fruitSetDate)},
+  {label:'成熟天數',start:dates.floweringDate,end:dates.maturityDate,days:calendarDays(dates.floweringDate,dates.maturityDate)}
+ ];
+ const legacyPlantDate=isPlant&&recordedDates(key,'plantingDate').length>0;
+ // No inheritance of the parent line's flowering, fruit set, first ripening or maturity dates.
+ return {planting,dates,metrics,isPlant,legacyPlantDate,lineKey};
+}
+function phenologyHTML(key){
+ const p=phenologyFor(key),parent=p.isPlant&&p.lineKey?subjects[p.lineKey]:null;
+ const source=p.isPlant?'沿用來源品系'+(parent?' '+lineTitle(parent):'')+'｜'+p.planting.source:p.planting.source;
+ let html='<div class="phenology-card"><h3>生育進程</h3><div class="phenology-planting">定植日期：'+escapeHTML(p.planting.date||'尚無資料')+'</div><div class="phenology-context">'+escapeHTML(source)+'</div><div class="phenology-grid">';
+ for(const m of p.metrics){
+  const invalid=m.days!==null&&m.days<0;
+  const label=m.days===null?'尚無資料':invalid?'日期異常':m.days+' 天';
+  html+='<div class="phenology-metric"><div class="metric-title">'+escapeHTML(m.label)+'</div><div class="metric-value '+(invalid?'invalid':m.days===null?'missing':'')+'">'+escapeHTML(label)+'</div><div class="metric-date">'+escapeHTML(m.end||'尚未記錄日期')+'</div></div>';
+ }
+ html+='</div><div class="phenology-context">開花：'+escapeHTML(p.dates.floweringDate||'未記錄')+'｜結果：'+escapeHTML(p.dates.fruitSetDate||'未記錄')+'｜始熟：'+escapeHTML(p.dates.firstRipeDate||'未記錄')+'｜成熟：'+escapeHTML(p.dates.maturityDate||'未記錄')+'</div><div class="phenology-context">採最早有效生育日期；成熟天數＝成熟日－開花日。定植當日為第 0 天。</div>';
+ if(p.planting.warning)html+='<div class="phenology-warning">'+escapeHTML(p.planting.warning)+'</div>';
+ if(p.legacyPlantDate)html+='<div class="phenology-warning">舊版曾記錄單株定植日期；原紀錄保留，此處一律採來源品系定植日期。</div>';
+ if(p.metrics.some(m=>m.days!==null&&m.days<0))html+='<div class="phenology-warning">生育日期早於計算起日，請確認原始紀錄。</div>';
+ return html+'</div>';
+}
 function lineTitle(s){return s.name||lines[s.id]?.name||s.id}
 function openSubject(kind,id){guardNavigation(()=>{active=subjectKey(kind,id);renderDetail()})}
 function renderDetail(){let s=subjects[active];if(!s||s.deleted)return show('home');$('detailTitle').textContent=s.kind==='line'?'品系｜'+lineTitle(s):'單株｜'+s.id;let source=s.kind==='plant'?subjects[s.sourceKey]:null;
 $('detailInfo').innerHTML=s.kind==='line'?`<b>${escapeHTML(lineTitle(s))}</b><div class="sub">QR：${escapeHTML(s.id)}</div><div class="sub">雜交組合：${escapeHTML(s.pedigree||'未填')}　期作：${escapeHTML(s.season||'未填')}</div>`:`<b>${escapeHTML(s.id)}</b><div class="sub">來源品系：${escapeHTML(source?lineTitle(source):'未指定')}</div><div class="sub">來源 QR：${escapeHTML(s.sourceKey?.slice(5)||'未指定')}</div>`;
+$('detailPhenology').innerHTML=phenologyHTML(active);
 $('quickLine').classList.toggle('hide',s.kind!=='line');$('quickLineText').value='';lineBaseline='';let actions=$('detailActions');actions.innerHTML='';const button=(text,fn,primary=false)=>{let b=document.createElement('button');b.className=(primary?'primary ':'')+'big';b.textContent=text;b.onclick=fn;actions.append(b)};if(s.kind==='plant')button('＋ 新增一筆調查',()=>openEditor(null),true);if(s.kind==='plant'){
   button('改掛來源品系',async()=>{
     let input=prompt('請輸入正確來源品系的 QR 或名稱',s.sourceKey?.slice(5)||'');
@@ -217,12 +323,12 @@ let voidBtn=document.createElement('button');voidBtn.className='warn';voidBtn.te
 };d.append(voidBtn);
 if(rec.revisions?.length){let h=document.createElement('button');h.textContent='修正歷史（'+rec.revisions.length+'次）';h.onclick=()=>{let old=d.querySelector('.history');if(old){old.remove();return}let history=document.createElement('div');history.className='history';let versions=rec.revisions.map(v=>v.before).concat([{date:rec.date,traits:rec.traits,note:rec.note}]);for(let i=0;i<rec.revisions.length;i++){let oldv=versions[i],newv=versions[i+1],v=rec.revisions[i];let item=document.createElement('div');item.className='item';let title=document.createElement('b');title.textContent='第 '+(i+1)+' 次修正｜'+String(v.at||'').replace('T',' ').slice(0,16);item.append(title);let fields=new Set(['date',...Object.keys(oldv.traits||{}),...Object.keys(newv.traits||{}),'note']);let changed=0;for(let k of fields){let oldValue=k==='date'?oldv.date:k==='note'?oldv.note:oldv.traits?.[k];let newValue=k==='date'?newv.date:k==='note'?newv.note:newv.traits?.[k];if(JSON.stringify(oldValue)===JSON.stringify(newValue))continue;changed++;let label=k==='date'?'調查日期':k==='note'?'備註':(specs.find(x=>x[0]===k)?.[1]||k);let display=x=>{if(x==null||x==='')return '（空白）';if(k==='growth')return {D:'停心',H:'半停心',I:'非停心'}[x]||String(x);return typeof x==='object'?JSON.stringify(x):String(x)};let line=document.createElement('div');line.className='muted';line.textContent=label+'：'+display(oldValue)+' → '+display(newValue);item.append(line)}if(!changed){let x=document.createElement('div');x.className='muted';x.textContent='本次修正沒有欄位內容變化';item.append(x)}history.append(item)}d.append(history)};d.append(h)}
 box.append(d)}show('detail')}
-function renderPlantPreview(p,container){container.innerHTML='';let records=surveyFor(subjectKey('plant',p.id)),external=externalEntriesFor(subjectKey('plant',p.id));let info=document.createElement('p');info.className='muted';info.textContent='田間調查 '+records.length+' 筆｜外部調查 '+external.length+' 筆';container.append(info);
+function renderPlantPreview(p,container){container.innerHTML=phenologyHTML(subjectKey('plant',p.id));let records=surveyFor(subjectKey('plant',p.id)),external=externalEntriesFor(subjectKey('plant',p.id));let info=document.createElement('p');info.className='muted';info.textContent='田間調查 '+records.length+' 筆｜外部調查 '+external.length+' 筆';container.append(info);
 for(let r of records){let item=document.createElement('div');item.className='item';let traits=Object.entries(r.traits||{}).filter(([k,v])=>v!==''&&v!=null).map(([k,v])=>(specs.find(z=>z[0]===k)?.[1]||k)+'：'+(k==='growth'?({D:'停心',H:'半停心',I:'非停心'}[v]||v):v)).join('、');item.textContent=(r.voided?'⛔ 已作廢｜':'')+(r.date||'未填日期')+'｜'+(traits||'未填性狀')+(r.note?'｜'+r.note:'');container.append(item)}
 for(let r of external)container.append(externalCard(r));
 if(!records.length&&!external.length){let empty=document.createElement('p');empty.className='muted';empty.textContent='這株尚無調查紀錄';container.append(empty)}
 let btn=document.createElement('button');btn.textContent='進入 '+p.id+' 詳細頁（可新增／編輯）';btn.onclick=()=>openSubject('plant',p.id);container.append(btn)}
-// 調查版面 v2.2：緊湊格狀按鈕，保留舊資料欄位與既有代碼。
+// 調查版面 v2.3：緊湊格狀按鈕，保留舊資料欄位與既有代碼。
 function renderTraits(){
   const area=$('traitFields');area.innerHTML='';
   const section=(title)=>{let h=document.createElement('h3');h.className='trait-heading';h.textContent=title;area.append(h)};
@@ -317,6 +423,10 @@ function renderTraits(){
   section('生育進程日期（未調查請留空）');
   const stages=document.createElement('div');stages.className='phenology-inputs';
   for(const t of TARGET_STAGES){
+   if(t.key==='plantingDate'&&subjects[active]?.kind==='plant'){
+    const inherited=document.createElement('div'),plant=phenologyFor(active).planting;inherited.className='phenology-inherited';
+    inherited.textContent='定植日期（沿用來源品系）：'+(plant.date||'尚無資料');stages.append(inherited);continue;
+   }
    const field=document.createElement('div'),label=document.createElement('label'),inp=document.createElement('input');
    label.textContent=specs.find(x=>x[0]===t.key)?.[1]||t.label;inp.type='date';inp.value=form[t.key]||'';
    inp.setAttribute('aria-label',label.textContent);inp.oninput=inp.onchange=()=>{form[t.key]=inp.value;saveDraft()};
@@ -342,11 +452,16 @@ async function saveSurveyRecord(){
  let date=$('surveyDate').value,note=$('surveyNote').value;
  if(!date){alert('請填調查日期，原本輸入的內容仍保留');return false}
  let id=editing||uuid(),previous=surveys[id]?clone(surveys[id]):null;
+ const storedTraits=traitsForStorage(form);
+ if(subjects[active]?.kind==='plant'){
+   if(editing&&Object.prototype.hasOwnProperty.call(previous?.traits||{},'plantingDate'))storedTraits.plantingDate=previous.traits.plantingDate;
+   else delete storedTraits.plantingDate;
+ }
  if(editing){
    let r=surveys[id],before={date:r.date,traits:clone(r.traits),note:r.note};
    r.revisions=r.revisions||[];r.revisions.push({at:now(),before});
-   r.date=date;r.traits=traitsForStorage(form);r.note=note;r.updated=now();
- }else surveys[id]={id,subjectKey:active,date,traits:traitsForStorage(form),note,created:now(),updated:now(),revisions:[]};
+   r.date=date;r.traits=storedTraits;r.note=note;r.updated=now();
+ }else surveys[id]={id,subjectKey:active,date,traits:storedTraits,note,created:now(),updated:now(),revisions:[]};
  try{await persist()}
  catch(e){if(previous)surveys[id]=previous;else delete surveys[id];throw e}
  toast(editing?'已修正，原版本保留':'已新增一筆調查');
@@ -368,6 +483,29 @@ $('copySurvey').onclick=async()=>{
  catch(e){let area=$('copySurveyFallback');area.value=text;area.classList.remove('hide');area.focus();area.select();toast('無法自動複製；請長按下方文字，選擇「全選／複製」');}
 };
 // 單一目標掃描：每筆都與一般調查使用相同的 subjects/surveys，成功提交後才計入。
+// Embed the generated notification sample so the app needs no extra deploy file and stays offline.
+const scanDingData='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OAAvACQAFwALAP7/9P/s/+b/5P/k/+f/7v/1//7/BwAQABkAHgAiACQAIgAeABgAEAAGAPz/8v/p/+D/2v/V/9P/1P/X/93/5P/t//f/AQAKABMAGQAcAB8AHQAbABcAEQALAAUA///7//j/9//4//r//P8AAAQACAAMAA0ADwAOAA0ACwAIAAQAAQD+//v/+P/2//X/9f/0//T/9P/0//X/9v/4//n//P/+/wAAAwAFAAgACgALAA0ADAAMAAsACQAGAAMAAQAAAP7//f/9//3//v8AAAMABgAIAAoADAAMAAsACgAIAAUAAgD+//v/9//1//L/8f/x//H/8//1//j//P///wIABQAHAAkACgAKAAkACAAHAAUAAwACAAAA/v/9//7//v/+/wAAAQADAAQABgAIAAkACQAJAAgABwAGAAMAAQD///3/+//5//j/+P/4//n/+f/7//z//v8AAAMAAwAFAAYABwAHAAcABgAGAAQAAwACAAEAAAAAAP////8AAAAAAQADAAMABQAFAAYABgAGAAUABQAEAAMAAgAAAP///v/9//z//P/8//z//f/+/wAAAAABAAMAAwAEAAUABgAFAAYABQAFAAQAAgACAAAAAAD//wAA//8AAAEAAgACAAQABQAFAAYABgAGAAYABQAEAAQAAgAAAAAA/v/+//3//f/9//3//v/+////AAABAAIAAgADAAMAAwADAAIAAgACAAEAAQAAAAAAAAABAAEAAQABAAEAAgACAAIAAwADAAMAAwADAAMAAwADAAIAAgABAAEAAQABAAEAAAD////////+/////v///wAAAAABAAEAAgACAAIAAgADAAMAAwADAAIAAgABAAEAAQAAAAEAAAABAAEAAQABAAEAAQABAAIAAQACAAEAAQABAAEAAQABAAEAAQABAAAAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAIAAQACAAEAAgABAAIAAQACAAEAAgABAAIAAQACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgABAAIAAQACAAEAAgABAAIAAQACAAEAAgABAAIAAQABAAEAAQABAAEAAgABAAEAAQABAAEAAQABAAEAAAABAAEAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAAAAAAAAAQABAAAAAQAAAAAAAAAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAP//AAAAAP//AAAAAAAAAAAAAP//AAAAAP//AAAAAP//AAAAAP//AAAAAP//AAAAAP//AAAAAP//AAD//wAA//8AAAAA//8AAP//AAD//wAA//8AAP//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//AAD//wAA//8AAP//AAD//wAA//8AAP//AAD/////';
+let dingCtx=null,dingBuffer=null,dingLoad=null;
+function armScanDing(){
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  if(!dingCtx)dingCtx=new AudioCtx();
+  if(dingCtx.state!=='running')dingCtx.resume().catch(()=>{});
+  if(!dingBuffer&&!dingLoad){
+   const binary=atob(scanDingData),bytes=new Uint8Array(binary.length);
+   for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+   dingLoad=new Promise((resolve,reject)=>dingCtx.decodeAudioData(bytes.buffer,resolve,reject)).then(buf=>{dingBuffer=buf;return buf}).catch(()=>null);
+  }
+ }catch(e){}
+}
+function targetSuccessCue(){
+ try{navigator.vibrate?.(90)}catch(e){}
+ try{
+  const play=buf=>{if(!buf||!dingCtx||dingCtx.state!=='running')return;const node=dingCtx.createBufferSource();node.buffer=buf;node.connect(dingCtx.destination);node.start(0)};
+  if(dingBuffer)play(dingBuffer);else if(dingLoad)dingLoad.then(play).catch(()=>{});
+ }catch(e){}
+}
 function validTargetDate(date){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(date)))return false;
  const d=new Date(date+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===date;
@@ -375,24 +513,34 @@ function validTargetDate(date){
 function targetConfig(){
  const t=TARGETS.find(x=>x.key===targetKey),date=$('targetDate').value;
  if(!t||!validTargetDate(date))return null;
- return {key:t.key,label:t.label,date,value:t.type==='disease'?targetDiseaseResult:date,type:t.type||'stage'};
+ return {key:t.key,label:t.label,date,value:t.type==='disease'?targetDiseaseResult:date,type:t.type||'stage',scope:t.key==='plantingDate'?'line':targetScope};
 }
-function targetDescription(c){return c.label+'｜'+c.date+(c.type==='disease'?'｜'+c.value+'病徵':'')}
-function sameTargetConfig(a,b){return !!a&&!!b&&a.key===b.key&&a.date===b.date&&a.value===b.value}
+function scopeLabel(scope){return scope==='plant'?'只掃選拔單株':scope==='line'?'只掃品系':'品系＋選拔單株'}
+function targetDescription(c){return c.label+'｜'+c.date+(c.type==='disease'?'｜'+c.value+'病徵':'')+'｜'+scopeLabel(c.scope)}
+function sameTargetConfig(a,b){return !!a&&!!b&&a.key===b.key&&a.date===b.date&&a.value===b.value&&(a.scope||'both')===(b.scope||'both')}
 function targetValidSaved(session=targetSession){
  if(!session)return [];
  return session.records.filter(id=>surveys[id]&&!surveys[id].voided);
 }
 function renderTargetSetup(){
+ $('targetReady').classList.toggle('hide',!targetReady||!targetSession);
+ $('targetSettings').classList.toggle('hide',!!targetReady&&!!targetSession);
+ if(targetReady&&targetSession){renderTargetSession();return}
  for(const [id,list] of [['targetStages',TARGET_STAGES],['targetDiseases',TARGET_DISEASES]]){
   const out=$(id);out.innerHTML='';
   for(const t of list){
    const b=document.createElement('button');b.type='button';
    b.textContent=t.label;b.classList.toggle('active',t.key===targetKey);b.setAttribute('aria-pressed',String(t.key===targetKey));
-   b.onclick=()=>{if(targetKey!==t.key&&t.type==='disease')targetDiseaseResult='有';targetKey=t.key;renderTargetSetup()};out.append(b);
+   b.onclick=()=>{if(targetKey!==t.key&&t.type==='disease')targetDiseaseResult='有';if(targetKey==='plantingDate'&&t.key!=='plantingDate')targetScope='both';targetKey=t.key;renderTargetSetup()};out.append(b);
   }
  }
  const t=TARGETS.find(x=>x.key===targetKey),disease=t?.type==='disease';
+ const activeScope=t?.key==='plantingDate'?'line':targetScope;
+ for(const [id,value] of [['targetScopeBoth','both'],['targetScopeLine','line'],['targetScopePlant','plant']]){
+  const button=$(id);button.disabled=t?.key==='plantingDate'&&value!=='line';
+  button.classList.toggle('active',activeScope===value);button.setAttribute('aria-pressed',String(activeScope===value));
+ }
+ $('targetScopeNote').textContent=t?.key==='plantingDate'?'定植日期屬於整個品系；選拔單株一律沿用來源品系的日期。':'只記錄已建立的對象，不連帶套用同品系其他單株。';
  $('targetDiseaseValue').classList.toggle('hide',!disease);
  for(const [id,val] of [['targetDiseaseYes','有'],['targetDiseaseNo','無']]){
   $(id).classList.toggle('active',targetDiseaseResult===val);$(id).setAttribute('aria-pressed',String(targetDiseaseResult===val));
@@ -400,7 +548,7 @@ function renderTargetSetup(){
  const c=targetConfig();
  $('targetConfigSummary').textContent=c?targetDescription(c)+'；每個 QR 僅記錄此項目。':t?'請填寫有效日期。':'請選擇調查項目。';
  $('targetStart').disabled=!c||targetWriteBusy;
- $('targetStart').textContent=targetSession&&sameTargetConfig(targetSession.config,c)?'繼續連續掃描':'開始連續掃描';
+ $('targetStart').textContent=targetSession&&sameTargetConfig(targetSession.config,c)?'繼續此輪掃描':'開始掃描';
  $('targetSessionSummary').textContent=targetSession?'上一輪／本輪 '+targetDescription(targetSession.config)+'｜已儲存 '+targetValidSaved().length+' 筆。':'';
 }
 function openTargetPage(){
@@ -413,22 +561,32 @@ function createTargetSession(config){
  const t=TARGETS.find(t=>t.key===config?.key);
  if(!t||!validTargetDate(config.date)||t.type==='disease'&&!['有','無'].includes(config.value))throw Error('請選擇調查項目、有效日期及病徵結果');
  // Frozen batch configuration prevents a change to a target/date mid-scan.
- return {id:uuid(),config:{key:t.key,label:t.label,date:config.date,value:t.type==='disease'?config.value:config.date,type:t.type||'stage'},records:[],last:{kind:'',text:'等待掃描'}};
+ return {id:uuid(),config:{key:t.key,label:t.label,date:config.date,value:t.type==='disease'?config.value:config.date,type:t.type||'stage',scope:t.key==='plantingDate'?'line':['both','line','plant'].includes(config.scope)?config.scope:'both'},records:[],last:{kind:'',text:'等待掃描'}};
 }
 function beginTargetScan(){
+ if(targetWriteBusy)return;
  const c=targetConfig();if(!c)return toast('請先選擇目標與有效日期');
  if(!sameTargetConfig(targetSession?.config,c))targetSession=createTargetSession(c);
- startScan('target');
+ targetReady=true;armScanDing();startScan('target');
+}
+function nextTargetScan(){
+ if(!targetSession||targetWriteBusy)return;
+ targetReady=true;armScanDing();startScan('target');
+}
+function finishTargetScan(session=targetSession){
+ if(targetSession!==session)return;
+ stopCamera();targetReady=true;renderTargetSetup();show('target');
 }
 function targetFeedback(kind,text,session=targetSession){
  if(!session)return;
  session.last={kind,text};
  if(targetSession!==session)return;
- const el=$('targetScanFeedback');el.className='target-feedback'+(kind?' '+kind:'');el.textContent=text;
+ for(const id of ['targetScanFeedback','targetReadyFeedback']){const el=$(id);el.className='target-feedback'+(kind?' '+kind:'');el.textContent=text}
 }
 function targetControls(){
  const n=targetValidSaved().length;
- $('targetUndo').disabled=targetWriteBusy||n===0;
+ $('targetUndo').disabled=$('targetReadyUndo').disabled=targetWriteBusy||n===0;
+ $('targetNext').disabled=$('targetChange').disabled=targetWriteBusy;
  // Do not allow a pending committed transaction to be interrupted or duplicate manual submits.
  if(scanMode==='target'){
   $('scanManualOK').disabled=targetWriteBusy;
@@ -438,30 +596,42 @@ function targetControls(){
 }
 function renderTargetSession(){
  if(!targetSession)return;
- $('targetScanConfig').textContent=targetDescription(targetSession.config)+'（只記錄掃到的對象）';
- $('targetScanCount').textContent='本次已儲存 '+targetValidSaved().length+' 筆';
- const list=$('targetRecent');list.innerHTML='';
+ const configText=targetDescription(targetSession.config);
+ $('targetScanConfig').textContent=configText;$('targetReadyConfig').textContent=configText;
+ const count='本次已儲存 '+targetValidSaved().length+' 筆';
+ $('targetScanCount').textContent=count;$('targetReadyCount').textContent=count;
  const recent=targetSession.records.slice(-30).reverse();
- for(const id of recent){
-  const r=surveys[id];if(!r)continue;
-  const sub=subjects[r.subjectKey],label=sub?(sub.kind==='line'?'品系｜'+lineTitle(sub):'單株｜'+sub.id):r.subjectKey;
-  const div=document.createElement('div');if(r.voided)div.className='voided';
-  div.textContent=(r.voided?'已撤銷｜':'✓ ')+label+'｜'+r.date;
-  list.append(div);
+ for(const listId of ['targetRecent','targetReadyRecent']){
+  const list=$(listId);list.innerHTML='';
+  for(const id of recent){
+   const r=surveys[id];if(!r)continue;
+   const sub=subjects[r.subjectKey],label=sub?(sub.kind==='line'?'品系｜'+lineTitle(sub):'單株｜'+sub.id):r.subjectKey;
+   const div=document.createElement('div');if(r.voided)div.className='voided';
+   div.textContent=(r.voided?'已撤銷｜':'✓ ')+label+'｜'+r.date;list.append(div);
+  }
+  if(!recent.length)list.textContent='尚無本次紀錄';
+  else if(targetSession.records.length>30){const note=document.createElement('div');note.textContent='僅顯示最近 30 筆，所有紀錄均已儲存。';list.append(note)}
  }
- if(!recent.length)list.textContent='尚無本次紀錄';
- else if(targetSession.records.length>30){const note=document.createElement('div');note.textContent='僅顯示最近 30 筆，所有紀錄均已儲存。';list.append(note)}
  targetFeedback(targetSession.last.kind,targetSession.last.text);
  targetControls();
 }
-function targetSubjectForCode(code){
- const kLine=subjectKey('line',code),kPlant=subjectKey('plant',code);
- const line=subjects[kLine],plant=subjects[kPlant],knownLine=Object.prototype.hasOwnProperty.call(lines,code);
- const lineFound=!!(line&&!line.deleted)||knownLine&&!line?.deleted,plantFound=!!(plant&&!plant.deleted);
- if(lineFound&&plantFound)return {error:'同一識別碼同時存在品系與單株，請先確認資料，未儲存。'};
- if(lineFound)return {key:kLine,kind:'line',id:code,label:'品系｜'+(line?lineTitle(line):lines[code].name||code),create:!line};
- if(plantFound)return {key:kPlant,kind:'plant',id:code,label:'單株｜'+code,create:false};
- return {error:line?.deleted||plant?.deleted?'此 QR 對應已移除的對象，未儲存。':'找不到此 QR：'+code+'。未建立新對象、未儲存。'};
+function targetSubjectForCode(code,scope='both'){
+ const qr=String(code??'').trim(),candidates=new Map(),deleted=new Set();
+ // Prefer the actual stored keys. Accept exact persisted QR aliases when present; never match a name or infer assignment.
+ for(const [key,sub] of Object.entries(subjects)){
+  if(!['line','plant'].includes(sub?.kind))continue;
+  if(![sub.id,sub.qr,sub.qrCode].some(x=>x!=null&&String(x).trim()===qr)&&key!==subjectKey(sub.kind,qr))continue;
+  if(sub.deleted){deleted.add(sub.kind);continue}
+  candidates.set(key,{key,kind:sub.kind,id:sub.id,label:sub.kind==='line'?'品系｜'+lineTitle(sub):'單株｜'+sub.id,create:false});
+ }
+ const key=subjectKey('line',qr);
+ if(Object.prototype.hasOwnProperty.call(lines,qr)&&!subjects[key]?.deleted&&!candidates.has(key))
+  candidates.set(key,{key,kind:'line',id:qr,label:'品系｜'+(lines[qr].name||qr),create:!subjects[key]});
+ const all=[...candidates.values()],matches=scope==='both'?all:all.filter(x=>x.kind===scope);
+ if(matches.length===1)return matches[0];
+ if(matches.length>1)return {error:'QR 對應多個對象，請選定掃描對象或確認識別碼；未儲存。'};
+ if(all.length)return {error:'此 QR 是'+(all[0].kind==='line'?'品系牌':'選拔單株牌')+'，與本次掃描對象不同；未儲存。'};
+ return {error:deleted.size?'此 QR 對應已移除的對象，未儲存。':'找不到此 QR：'+qr+'。請先確認它已在品系或選拔單株搜尋清單中；未建立新對象、未儲存。'};
 }
 function findTargetDuplicate(key,c){
  return Object.values(surveys).some(r=>!r.voided&&r.subjectKey===key&&r.date===c.date&&r.traits?.[c.key]===c.value);
@@ -470,11 +640,12 @@ async function recordTargetCode(raw){
  const session=targetSession;
  if(!session||targetWriteBusy)return false;
  const code=String(raw??'').trim();if(!code){targetFeedback('warn','請輸入或掃描 QR 內容');return false}
- const c=session.config,sub=targetSubjectForCode(code);
+ const c=session.config,sub=targetSubjectForCode(code,c.scope||'both');
  if(sub.error){targetFeedback('error',sub.error,session);return false}
+ if(c.key==='plantingDate'&&sub.kind!=='line'){targetFeedback('error','定植日期由來源品系統一記錄；請掃品系牌。',session);return false}
  // 同對象、同日、同項目、同值的一筆有效調查已存在即略過；不同日期或不同值仍可獨立記錄。
  if(findTargetDuplicate(sub.key,c)){
-  targetFeedback('warn','已記錄，略過重複｜'+sub.label,session);return false;
+  targetFeedback('warn','已記錄，略過重複｜'+sub.label,session);if(scanMode==='target'&&currentPage==='scanner')finishTargetScan(session);return false;
  }
  targetWriteBusy=true;targetControls();
  const id=uuid(),t=now(),record={id,subjectKey:sub.key,date:c.date,traits:{[c.key]:c.value},note:'',created:t,updated:t,revisions:[],source:'single-target-scan',targetScan:{sessionId:session.id,key:c.key}};
@@ -492,8 +663,7 @@ async function recordTargetCode(raw){
  session.records.push(id);
  targetFeedback('success','✓ 已儲存｜'+sub.label+'｜'+c.label+(c.type==='disease'?'：'+c.value:' '+c.date),session);
  if(scanMode==='target')$('scanManual').value='';
- renderTargetSession();refreshStats();
- try{navigator.vibrate?.(90)}catch(e){}
+ refreshStats();targetSuccessCue();finishTargetScan(session);
  return true;
 }
 async function undoTargetLast(){
@@ -502,7 +672,7 @@ async function undoTargetLast(){
  const r=surveys[id],sub=subjects[r.subjectKey],label=sub?(sub.kind==='line'?lineTitle(sub):sub.id):r.subjectKey;
  if(!confirm('確定撤銷本次最後一筆：'+label+'？將標記作廢，保留歷史。'))return;
  // Pause camera first: it cannot immediately re-record the QR while undo is being saved.
- stopCamera();$('resumeScan').classList.remove('hide');$('scanStatus').textContent='相機已暫停。請移開 QR，再按重新啟動相機。';
+ stopCamera();if(currentPage==='scanner'){$('resumeScan').classList.remove('hide');$('scanStatus').textContent='相機已暫停。請移開 QR，再按重新啟動相機。'}
  const before=clone(r);targetWriteBusy=true;targetControls();
  r.voidHistory=r.voidHistory||[];r.voidHistory.push({action:'作廢',at:now()});r.voided=true;r.voidAt=now();r.voidReason='單一目標掃描撤銷';r.updated=now();
  try{
@@ -511,6 +681,12 @@ async function undoTargetLast(){
  finally{targetWriteBusy=false;renderTargetSession()}
 }
 $('targetStart').onclick=beginTargetScan;
+$('targetNext').onclick=nextTargetScan;
+$('targetChange').onclick=()=>{if(!targetWriteBusy){targetReady=false;renderTargetSetup()}};
+$('targetReadyUndo').onclick=undoTargetLast;
+for(const [id,scope] of [['targetScopeBoth','both'],['targetScopeLine','line'],['targetScopePlant','plant']]){
+ $(id).onclick=()=>{if(targetKey!=='plantingDate'){targetScope=scope;renderTargetSetup()}};
+}
 $('targetBack').onclick=()=>show('home');
 $('targetDate').onchange=renderTargetSetup;
 $('targetDiseaseYes').onclick=()=>{targetDiseaseResult='有';renderTargetSetup()};
@@ -532,7 +708,7 @@ async function startScan(mode){
   if(mode==='target'&&(!targetSession||targetWriteBusy))return;
   if(mode==='select'){selectionSource=active?.startsWith('line:')?active:subjects[active]?.sourceKey||null}
   stopCamera();lastInvalidCode='';lastInvalidAt=0;scanMode=mode;returnPage=mode==='target'?'target':active?'detail':'home';show('scanner');
-  $('resumeScan').classList.add('hide');$('scanManual').value='';$('scannerTitle').textContent=mode==='target'?'單一目標連續掃描':mode==='select'?'掃描選拔單株 QR':'掃描品系／單株 QR';
+  $('resumeScan').classList.add('hide');$('scanManual').value='';$('scannerTitle').textContent=mode==='target'?'單一目標掃描':mode==='select'?'掃描選拔單株 QR':'掃描品系／單株 QR';
   $('targetScanPanel').classList.toggle('hide',mode!=='target');
   if(mode==='target')renderTargetSession();else{$('scanManualOK').disabled=false;$('stopScan').disabled=false;$('resumeScan').disabled=false}
   const status=$('scanStatus');status.textContent='正在啟動相機…';
@@ -547,7 +723,7 @@ async function startScan(mode){
     const openedStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
     if(mySession!==scanSession){openedStream.getTracks().forEach(t=>t.stop());return}
     stream=openedStream;let video=$('camera');video.srcObject=stream;await video.play();if(mySession!==scanSession)return;scanning=true;
-    status.textContent=mode==='target'?'將 QR 放於畫面中央；出現「已儲存」後可直接掃下一個。':'請將 QR Code 放在畫面中央（辨識成功會自動開啟紀錄）';
+    status.textContent=mode==='target'?'將 QR 放於畫面中央；儲存成功後相機會關閉。':'請將 QR Code 放在畫面中央（辨識成功會自動開啟紀錄）';
     let busy=false,lastFrameCode='',emptyFrames=0;
     const loop=async()=>{
       if(!scanning||mySession!==scanSession)return;
@@ -637,7 +813,7 @@ $('findMore').onclick=()=>{findLimit+=100;renderFind()};
 
 function saveFile(name,blob){let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
 $('exportJSON').onclick=async()=>{
- let data={format:'tomato-selection-v3',schemaVersion:'2.2',exportedAt:now(),lines,subjects,surveys,fieldmaps,externalRecords};
+ let data={format:'tomato-selection-v3',schemaVersion:'2.3',exportedAt:now(),lines,subjects,surveys,fieldmaps,externalRecords};
  let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),file=new File([blob],`番茄選拔備份_${today()}.json`,{type:'application/json'});
  safeStorageSet('tomatoLastBackupAttempt',now());refreshBackupStatus();
  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});toast('已交由分享介面，請確認實際儲存成功');return}catch(e){if(e.name==='AbortError')return}}
@@ -1056,7 +1232,7 @@ function fieldExchange(map){
  const selectedExternal=Object.fromEntries(Object.entries(externalRecords).filter(([,r])=>qrs.has(r.lineQr)||Object.hasOwn(selectedSubjects,'plant:'+r.plantId)));
  const prior=isObject(data.selectionRecorder)?data.selectionRecorder:{};
  const legacyLookupIncomplete=!isObject((wrapped?map.rawOriginal?.data:map.rawOriginal)?.lookup);
- data.selectionRecorder={...prior,...(legacyLookupIncomplete?{legacyLookupCompleteness:'未知：舊版未附完整 QR 製牌資料，僅保留現有對照與已掃描資料'}:{}),format:'tomato-selection-v3',schemaVersion:'2.2',exportedAt:now(),lines:Object.fromEntries([...qrs].filter(q=>lines[q]).map(q=>[q,clone(lines[q])])),subjects:selectedSubjects,surveys:selectedSurveys,externalRecords:selectedExternal,selectedPlantsByLineQr:Object.fromEntries([...index].map(([qr,x])=>[qr,x.ids]))};
+ data.selectionRecorder={...prior,...(legacyLookupIncomplete?{legacyLookupCompleteness:'未知：舊版未附完整 QR 製牌資料，僅保留現有對照與已掃描資料'}:{}),format:'tomato-selection-v3',schemaVersion:'2.3',exportedAt:now(),lines:Object.fromEntries([...qrs].filter(q=>lines[q]).map(q=>[q,clone(lines[q])])),subjects:selectedSubjects,surveys:selectedSurveys,externalRecords:selectedExternal,selectedPlantsByLineQr:Object.fromEntries([...index].map(([qr,x])=>[qr,x.ids]))};
  return result;
 }
 $('mapExchange').onclick=async()=>{
@@ -1152,7 +1328,7 @@ $('externalFile').onchange=async e=>{
   e.target.value='';
 };
 
-$('homeTarget').onclick=$('navTarget').onclick=openTargetPage;$('homeScan').onclick=()=>startScan('any');$('navScan').onclick=()=>startScan('any');$('homeOpen').onclick=()=>handleCode($('homeCode').value,'any');$('homeCode').onkeydown=e=>{if(e.key==='Enter')handleCode(e.target.value,'any')};$('detailBack').onclick=()=>startScan('any');$('editorBack').onclick=()=>guardNavigation(renderDetail);$('stopScan').onclick=()=>{if(targetWriteBusy)return toast('請等候儲存完成');stopCamera();if(returnPage==='target')renderTargetSetup();show(returnPage)};$('resumeScan').onclick=()=>startScan(scanMode);$('scanManualOK').onclick=()=>handleCode($('scanManual').value);$('scanManual').onkeydown=e=>{if(e.key==='Enter')handleCode(e.target.value)};$('homeFind').onclick=$('navFind').onclick=()=>{renderFind();show('find')};$('findInput').oninput=()=>{findLimit=100;renderFind()};$('findBack').onclick=()=>show('home');$('homeData').onclick=$('navData').onclick=()=>{refreshStats();show('data')};$('dataBack').onclick=()=>show('home');
+$('homeTarget').onclick=$('navTarget').onclick=openTargetPage;$('homeScan').onclick=()=>startScan('any');$('navScan').onclick=()=>startScan('any');$('homeOpen').onclick=()=>handleCode($('homeCode').value,'any');$('homeCode').onkeydown=e=>{if(e.key==='Enter')handleCode(e.target.value,'any')};$('detailBack').onclick=()=>startScan('any');$('editorBack').onclick=()=>guardNavigation(renderDetail);$('stopScan').onclick=()=>{if(targetWriteBusy)return toast('請等候儲存完成');stopCamera();if(returnPage==='target')renderTargetSetup();show(returnPage)};$('resumeScan').onclick=()=>{if(scanMode==='target')armScanDing();startScan(scanMode)};$('scanManualOK').onclick=()=>{if(scanMode==='target')armScanDing();return handleCode($('scanManual').value)};$('scanManual').onkeydown=e=>{if(e.key==='Enter')handleCode(e.target.value)};$('homeFind').onclick=$('navFind').onclick=()=>{renderFind();show('find')};$('findInput').oninput=()=>{findLimit=100;renderFind()};$('findBack').onclick=()=>show('home');$('homeData').onclick=$('navData').onclick=()=>{refreshStats();show('data')};$('dataBack').onclick=()=>show('home');
 (async()=>{try{db=await openDB();await migrate();refreshMapSelect();refreshStats();refreshBackupStatus();setTimeout(restoreDraft,500);if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});$('dbstate').textContent='本機資料庫就緒'}catch(e){$('dbstate').textContent='資料庫異常';alert('無法啟用本機資料庫：'+e.message)}})();
 if('serviceWorker' in navigator && location.protocol==='https:'){
  navigator.serviceWorker.register('./sw.js').then(async()=>{
